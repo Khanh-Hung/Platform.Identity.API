@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   build:
-    uses: Platform-System/Platform.CI-CD/.github/workflows/dotnet-build-template.yml@main
+    uses: Platform-System/Platform.CI-CD/.github/workflows/build-dotnet.yml@main
     secrets: inherit
     with:
       project_path: 'Platform.Identity.sln'
