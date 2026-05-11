@@ -14,11 +14,7 @@ builder.Services.AddPlatformSwaggerJwt("Platform Identity API");
 
 var app = builder.Build();
 
-await using (var scope = app.Services.CreateAsyncScope())
-{
-    var dbContext = scope.ServiceProvider.GetRequiredService<IdentityDbContext>();
-    await dbContext.Database.MigrateAsync();
-}
+await app.ApplyMigrationsAsync<IdentityDbContext>();
 
 app.UsePlatformSwagger();
 app.UsePlatformAuthentication();
