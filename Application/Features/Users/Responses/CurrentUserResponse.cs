@@ -1,0 +1,9 @@
+namespace Platform.Identity.API.Application.Features.Users.Responses;
+
+public sealed class CurrentUserResponse
+{
+    public required Guid Id { get; set; }
+    public required Guid IdentityId { get; set; }
+    public required string UserName { get; set; }
+    public required string Email { get; set; }
+}

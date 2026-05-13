@@ -6,7 +6,9 @@ using Platform.SystemContext.DependencyInjection;
 using System.Reflection;
 using Platform.BuildingBlocks.DependencyInjection;
 using Platform.Infrastructure.Data;
+using Platform.Identity.API.Application.Abstractions.Users;
 using Platform.Identity.API.Application.Abstractions;
+using Platform.Identity.API.Application.Features.Users.Services;
 using Platform.Identity.API.Infrastructure.Keycloak;
 using StackExchange.Redis;
 
@@ -24,6 +26,7 @@ namespace Platform.Identity.API.Infrastructure.DependencyInjection
             services.AddBuildingBlocks();
             services.AddApplication(assembly);
             services.AddSystemContext();
+            services.AddScoped<IUserReadService, UserReadService>();
             services.Configure<KeycloakAdminOptions>(configuration.GetSection(KeycloakAdminOptions.SectionName));
             services.AddHttpClient<IKeycloakAdminClient, KeycloakAdminClient>((sp, client) =>
             {

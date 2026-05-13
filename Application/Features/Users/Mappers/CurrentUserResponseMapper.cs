@@ -1,0 +1,18 @@
+using Platform.Identity.API.Application.Features.Users.Responses;
+using Platform.Identity.API.Domain;
+
+namespace Platform.Identity.API.Application.Features.Users.Mappers;
+
+public static class CurrentUserResponseMapper
+{
+    public static CurrentUserResponse ToCurrentUserResponse(this User user)
+    {
+        return new CurrentUserResponse
+        {
+            Id = user.Id,
+            IdentityId = user.IdentityId,
+            UserName = user.UserName,
+            Email = user.Email
+        };
+    }
+}

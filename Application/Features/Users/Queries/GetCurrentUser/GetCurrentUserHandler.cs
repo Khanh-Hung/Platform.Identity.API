@@ -1,41 +1,35 @@
-using Platform.Application.Abstractions.Data;
+using Platform.Identity.API.Application.Abstractions.Users;
 using Platform.Application.Messaging;
 using Platform.BuildingBlocks.Responses;
-using Platform.Identity.API.Application.Mappers;
-using Platform.Identity.API.Infrastructure.Persistence.Models;
+using Platform.Identity.API.Application.Features.Users.Responses;
 using Platform.SystemContext.Abstractions;
 
-namespace Platform.Identity.API.Application.Features.Users.Queries.GetCurrentUser
+namespace Platform.Identity.API.Application.Features.Users.Queries.GetCurrentUser;
+
+public sealed class GetCurrentUserHandler : IQueryHandler<GetCurrentUserQuery, CurrentUserResponse>
 {
-    public class GetCurrentUserHandler : IQueryHandler<GetCurrentUserQuery, CurrentUserResponse>
+    private readonly IUserContext _userContext;
+    private readonly IUserReadService _userReadService;
+
+    public GetCurrentUserHandler(IUserContext userContext, IUserReadService userReadService)
     {
-        private readonly IUserContext _userContext;
-        private readonly IUnitOfWork _unitOfWork;
+        _userContext = userContext;
+        _userReadService = userReadService;
+    }
 
-        public GetCurrentUserHandler(IUserContext userContext, IUnitOfWork unitOfWork)
-        {
-            _userContext = userContext;
-            _unitOfWork = unitOfWork;
-        }
+    public async Task<Result<CurrentUserResponse>> Handle(GetCurrentUserQuery query, CancellationToken cancellationToken)
+    {
+        if (!_userContext.IsAuthenticated || _userContext.UserId is null)
+            return Result<CurrentUserResponse>.Failure(StatusCodes.Status401Unauthorized, "Current user is invalid.");
 
-        public async Task<Result<CurrentUserResponse>> Handle(GetCurrentUserQuery query, CancellationToken cancellationToken)
-        {
-            if (!_userContext.IsAuthenticated || _userContext.UserId is null)
-                return Result<CurrentUserResponse>.Failure("Unauthorized: Login information not found.");
+        if (string.IsNullOrWhiteSpace(_userContext.UserName) || string.IsNullOrWhiteSpace(_userContext.Email))
+            return Result<CurrentUserResponse>.Failure(StatusCodes.Status401Unauthorized, "Current user token data is invalid.");
 
-            if (string.IsNullOrWhiteSpace(_userContext.UserName) || string.IsNullOrWhiteSpace(_userContext.Email))
-                return Result<CurrentUserResponse>.Failure("Invalid token data.");
+        var user = await _userReadService.GetCurrentUserAsync(_userContext.UserId.Value, cancellationToken);
 
-            var userModel = await _unitOfWork
-                .GetRepository<UserModel>()
-                .FindAsync(x => x.IdentityId == _userContext.UserId.Value, false, cancellationToken);
+        if (user is null)
+            return Result<CurrentUserResponse>.Failure(StatusCodes.Status404NotFound, "User profile not found. Please sync the session first.");
 
-            if (userModel is null)
-                return Result<CurrentUserResponse>.Failure("User profile not found. Please sync the session first.");
-
-            var response = userModel.ToDomain().ToCurrentUserResponse();
-
-            return Result<CurrentUserResponse>.Success(response);
-        }
+        return Result<CurrentUserResponse>.Success(user);
     }
 }

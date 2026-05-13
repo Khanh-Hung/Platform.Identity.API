@@ -1,14 +1,21 @@
 using Platform.Identity.API.Domain;
 using Platform.Identity.API.Infrastructure.Persistence.Models;
 
-namespace Platform.Identity.API.Application.Mappers;
+namespace Platform.Identity.API.Application.Features.Users.Mappers;
 
-public static class PersistenceMapper
+public static class UserPersistenceMapper
 {
     public static User ToDomain(this UserModel model)
     {
-        return User.Load(model.Id, model.IdentityId, model.UserName, model.Email);
+        return User.Load(
+            model.Id,
+            model.IdentityId,
+            model.UserName,
+            model.Email,
+            model.Bio,
+            model.AvatarUrl);
     }
+
     public static UserModel ToPersistence(this User domain)
     {
         return new UserModel(domain.Id)
@@ -20,11 +27,13 @@ public static class PersistenceMapper
             Bio = domain.Bio
         };
     }
+
     public static void UpdateIdentity(this UserModel model, User domain)
     {
         model.UserName = domain.UserName;
         model.Email = domain.Email;
     }
+
     public static void UpdateProfile(this UserModel model, User domain)
     {
         model.Bio = domain.Bio;

@@ -9,7 +9,9 @@ namespace Platform.Identity.API.Domain
         public string Email { get; private set; } = null!;
         public string? AvatarUrl { get; private set; }
         public string? Bio { get; private set; }
+
         private User() { }
+
         public static User Create(Guid identityId, string userName, string email)
         {
             var user = new User
@@ -33,14 +35,22 @@ namespace Platform.Identity.API.Domain
             AvatarUrl = avatarUrl;
         }
 
-        public static User Load(Guid id, Guid identityId, string userName, string email)
+        public static User Load(
+            Guid id,
+            Guid identityId,
+            string userName,
+            string email,
+            string? bio = null,
+            string? avatarUrl = null)
         {
             return new User
             {
-                Id = id, 
+                Id = id,
                 IdentityId = identityId,
                 UserName = userName,
-                Email = email
+                Email = email,
+                Bio = bio,
+                AvatarUrl = avatarUrl
             };
         }
     }

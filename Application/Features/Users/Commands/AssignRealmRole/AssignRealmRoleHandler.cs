@@ -15,12 +15,6 @@ public sealed class AssignRealmRoleHandler : ICommandHandler<AssignRealmRoleComm
 
     public async Task<Result<AssignRealmRoleResponse>> Handle(AssignRealmRoleCommand command, CancellationToken cancellationToken)
     {
-        if (command.Request.UserId == Guid.Empty)
-            return Result<AssignRealmRoleResponse>.Failure("UserId is required.");
-
-        if (string.IsNullOrWhiteSpace(command.Request.RoleName))
-            return Result<AssignRealmRoleResponse>.Failure("RoleName is required.");
-
         var roleName = command.Request.RoleName.Trim();
 
         await _keycloakAdminClient.AssignRealmRoleAsync(command.Request.UserId, roleName, cancellationToken);

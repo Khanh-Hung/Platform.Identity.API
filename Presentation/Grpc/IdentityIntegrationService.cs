@@ -1,18 +1,16 @@
 using Grpc.Core;
-using Platform.Application.Abstractions.Data;
-using Platform.Common.Grpc;
-using Platform.Identity.API.Infrastructure.Persistence.Models;
+using Platform.Identity.API.Application.Abstractions.Users;
 using Platform.Identity.Grpc;
 
 namespace Platform.Identity.API.Presentation.Grpc;
 
 public sealed class IdentityIntegrationService : IdentityIntegration.IdentityIntegrationBase
 {
-    private readonly IUnitOfWork _unitOfWork;
+    private readonly IUserReadService _userReadService;
 
-    public IdentityIntegrationService(IUnitOfWork unitOfWork)
+    public IdentityIntegrationService(IUserReadService userReadService)
     {
-        _unitOfWork = unitOfWork;
+        _userReadService = userReadService;
     }
 
     public override async Task<GetUserEmailProfileResponse> GetUserEmailProfile(
@@ -20,35 +18,13 @@ public sealed class IdentityIntegrationService : IdentityIntegration.IdentityInt
         ServerCallContext context)
     {
         if (!Guid.TryParse(request.UserId, out var userId))
-        {
-            return new GetUserEmailProfileResponse
-            {
-                Status = ResponseStatusExtensions.Failure("Invalid user id.")
-            };
-        }
+            return IdentityIntegrationResponses.FailureGetUserEmailProfile("Invalid user id.");
 
-        var userModel = await _unitOfWork
-            .GetRepository<UserModel>()
-            .FindAsync(x => x.Id == userId, true, context.CancellationToken);
+        var user = await _userReadService.GetUserEmailProfileAsync(userId, context.CancellationToken);
 
-        if (userModel is null)
-        {
-            return new GetUserEmailProfileResponse
-            {
-                Status = ResponseStatusExtensions.Failure("User not found.")
-            };
-        }
+        if (user is null)
+            return IdentityIntegrationResponses.FailureGetUserEmailProfile("User not found.");
 
-        return new GetUserEmailProfileResponse
-        {
-            Status = ResponseStatusExtensions.Success(),
-            Data = new GetUserEmailProfileData
-            {
-                Id = userModel.Id.ToString(),
-                IdentityId = userModel.IdentityId.ToString(),
-                UserName = userModel.UserName,
-                Email = userModel.Email
-            }
-        };
+        return IdentityIntegrationResponses.SuccessGetUserEmailProfile(user.ToEmailProfile());
     }
 }
