@@ -10,7 +10,7 @@
     <PackageReference Include="Google.Protobuf" Version="3.27.2" />
     <PackageReference Include="Grpc.AspNetCore" Version="2.66.0" />
     <PackageReference Include="Grpc.Tools" Version="2.66.0" PrivateAssets="all" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.11">
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.27">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
@@ -18,7 +18,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Protobuf Include="Protos\identity_integration.proto" GrpcServices="Server" AdditionalImportDirs="..\Platform.Contracts\Protos" />
+    <Protobuf Include="..\Platform.Contracts\Protos\Identity\identity_integration.proto"
+              GrpcServices="Server"
+              AdditionalImportDirs="..\Platform.Contracts\Protos" />
   </ItemGroup>
 
   <ItemGroup>
