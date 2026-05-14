@@ -1,5 +1,5 @@
 using Microsoft.Extensions.Options;
-using Platform.Identity.API.Application.Abstractions;
+using Platform.Identity.API.Application.Abstractions.Users;
 using Platform.Identity.API.Infrastructure.Keycloak.Constants;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
