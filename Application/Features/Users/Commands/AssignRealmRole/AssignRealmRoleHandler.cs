@@ -1,6 +1,6 @@
 using Platform.Application.Messaging;
 using Platform.BuildingBlocks.Responses;
-using Platform.Identity.API.Application.Abstractions;
+using Platform.Identity.API.Application.Abstractions.Users;
 
 namespace Platform.Identity.API.Application.Features.Users.Commands.AssignRealmRole;
 

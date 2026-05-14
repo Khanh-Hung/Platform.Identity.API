@@ -1,4 +1,4 @@
-namespace Platform.Identity.API.Application.Abstractions;
+namespace Platform.Identity.API.Application.Abstractions.Users;
 
 public interface IKeycloakAdminClient
 {

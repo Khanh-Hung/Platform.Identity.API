@@ -7,7 +7,6 @@ using System.Reflection;
 using Platform.BuildingBlocks.DependencyInjection;
 using Platform.Infrastructure.Data;
 using Platform.Identity.API.Application.Abstractions.Users;
-using Platform.Identity.API.Application.Abstractions;
 using Platform.Identity.API.Application.Features.Users.Services;
 using Platform.Identity.API.Infrastructure.Keycloak;
 using StackExchange.Redis;
