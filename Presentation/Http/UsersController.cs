@@ -7,7 +7,7 @@ using Platform.Identity.API.Application.Features.Users.Commands.SyncUserSession;
 using Platform.Identity.API.Application.Features.Users.Queries.GetCurrentUser;
 using Platform.Identity.API.Application.Features.Users.Queries.GetUserById;
 
-namespace Platform.Identity.API.Presentation;
+namespace Platform.Identity.API.Presentation.Http;
 
 [Authorize]
 [Route("api/users")]
