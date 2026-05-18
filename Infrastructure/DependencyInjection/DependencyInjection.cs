@@ -17,6 +17,9 @@ namespace Platform.Identity.API.Infrastructure.DependencyInjection
     {
         public static IServiceCollection AddIdentityServices(this IServiceCollection services, IConfiguration configuration, Assembly assembly)
         {
+            var redisConnectionString = configuration.GetConnectionString("Redis")
+                ?? "localhost:6379,abortConnect=false";
+
             services.AddDbContext<IdentityDbContext>(options =>
                 options.UseNpgsql(configuration.GetConnectionString("DefaultConnection")));
 
@@ -34,7 +37,7 @@ namespace Platform.Identity.API.Infrastructure.DependencyInjection
             });
             
             services.AddSingleton<IConnectionMultiplexer>(sp => 
-                ConnectionMultiplexer.Connect("localhost:6379,abortConnect=false"));
+                ConnectionMultiplexer.Connect(redisConnectionString));
 
             services.AddInfrastructure(configuration);
             return services;
