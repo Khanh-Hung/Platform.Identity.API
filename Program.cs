@@ -9,6 +9,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddIdentityServices(builder.Configuration, typeof(Program).Assembly);
 builder.Services.AddControllers();
 builder.Services.AddGrpc();
+builder.Services.AddPlatformRuntime();
 builder.Services.AddPlatformAuthentication(builder.Configuration);
 builder.Services.AddPlatformSwaggerJwt("Platform Identity API");
 
@@ -16,6 +17,7 @@ var app = builder.Build();
 
 await app.ApplyMigrationsAsync<IdentityDbContext>();
 
+app.UsePlatformRuntime();
 app.UsePlatformSwagger();
 app.UsePlatformAuthentication();
 
