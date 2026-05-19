@@ -21,6 +21,9 @@ public sealed class UsersController : ControllerBase
         _sender = sender;
     }
 
+    /// <summary>
+    /// Gets the current user profile.
+    /// </summary>
     [HttpGet("me")]
     public async Task<IActionResult> Me(CancellationToken cancellationToken)
     {
@@ -28,6 +31,9 @@ public sealed class UsersController : ControllerBase
         return result.ToActionResult();
     }
 
+    /// <summary>
+    /// Gets a user profile by id.
+    /// </summary>
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> GetById(Guid id, CancellationToken cancellationToken)
     {
@@ -35,6 +41,9 @@ public sealed class UsersController : ControllerBase
         return result.ToActionResult();
     }
 
+    /// <summary>
+    /// Syncs the current user session.
+    /// </summary>
     [HttpPost("sync")]
     public async Task<IActionResult> Sync(CancellationToken cancellationToken)
     {
@@ -42,6 +51,9 @@ public sealed class UsersController : ControllerBase
         return result.ToActionResult();
     }
 
+    /// <summary>
+    /// Assigns a realm role to a user.
+    /// </summary>
     [HttpPost("roles")]
     [Authorize(Roles = "admin")]
     public async Task<IActionResult> AssignRealmRole([FromBody] AssignRealmRoleRequest request, CancellationToken cancellationToken)
