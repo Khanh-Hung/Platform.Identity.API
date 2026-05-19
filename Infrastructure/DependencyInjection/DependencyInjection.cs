@@ -9,7 +9,6 @@ using Platform.Infrastructure.Data;
 using Platform.Identity.API.Application.Abstractions.Users;
 using Platform.Identity.API.Application.Features.Users.Services;
 using Platform.Identity.API.Infrastructure.Keycloak;
-using StackExchange.Redis;
 
 namespace Platform.Identity.API.Infrastructure.DependencyInjection
 {
@@ -17,9 +16,6 @@ namespace Platform.Identity.API.Infrastructure.DependencyInjection
     {
         public static IServiceCollection AddIdentityServices(this IServiceCollection services, IConfiguration configuration, Assembly assembly)
         {
-            var redisConnectionString = configuration.GetConnectionString("Redis")
-                ?? "localhost:6379,abortConnect=false";
-
             services.AddDbContext<IdentityDbContext>(options =>
                 options.UseNpgsql(configuration.GetConnectionString("DefaultConnection")));
 
@@ -35,9 +31,6 @@ namespace Platform.Identity.API.Infrastructure.DependencyInjection
                 var options = sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<KeycloakAdminOptions>>().Value;
                 client.BaseAddress = new Uri(options.BaseUrl.TrimEnd('/'));
             });
-            
-            services.AddSingleton<IConnectionMultiplexer>(sp => 
-                ConnectionMultiplexer.Connect(redisConnectionString));
 
             services.AddInfrastructure(configuration);
             return services;
