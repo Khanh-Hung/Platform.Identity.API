@@ -2,6 +2,7 @@ using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore.Storage;
 using Platform.Application.Abstractions.Data;
 using Platform.BuildingBlocks.Responses;
+using Platform.Identity.API.Application.Abstractions.Integrations.Wallets;
 using Platform.Domain.Common;
 using Platform.Identity.API.Application.Abstractions.Users;
 using Platform.Identity.API.Application.Features.Users.Responses;
@@ -128,6 +129,18 @@ internal sealed class FakeKeycloakAdminClient : IKeycloakAdminClient
         LastUserId = userId;
         LastRoleName = roleName;
         return Task.CompletedTask;
+    }
+}
+
+internal sealed class FakeWalletClient : IWalletClient
+{
+    public IntegrationResult<bool> Result { get; init; } = IntegrationResult<bool>.Success(true);
+    public int CallCount { get; private set; }
+
+    public Task<IntegrationResult<bool>> EnsureWalletAsync(Guid userId, CancellationToken cancellationToken = default)
+    {
+        CallCount++;
+        return Task.FromResult(Result);
     }
 }
 

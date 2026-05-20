@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Http;
+using Platform.BuildingBlocks.Responses;
 using Platform.Identity.API.Application.Features.Users.Commands.SyncUserSession;
 using Platform.Identity.API.Infrastructure.Persistence.Models;
 using Platform.Identity.API.Tests.Testing;
@@ -13,7 +14,7 @@ public sealed class SyncUserSessionHandlerTests
     {
         var unitOfWork = new FakeUnitOfWork();
         unitOfWork.RegisterRepository(new FakeRepository<UserModel>());
-        var handler = new SyncUserSessionHandler(new FakeUserContext { UserId = null }, unitOfWork);
+        var handler = new SyncUserSessionHandler(new FakeUserContext { UserId = null }, unitOfWork, new FakeWalletClient());
 
         var result = await handler.Handle(new SyncUserSessionCommand(), CancellationToken.None);
 
@@ -35,7 +36,8 @@ public sealed class SyncUserSessionHandlerTests
                 UserName = "hung",
                 Email = "hung@example.com"
             },
-            unitOfWork);
+            unitOfWork,
+            new FakeWalletClient());
 
         var result = await handler.Handle(new SyncUserSessionCommand(), CancellationToken.None);
 
@@ -60,7 +62,8 @@ public sealed class SyncUserSessionHandlerTests
                 UserName = "new-name",
                 Email = "new@example.com"
             },
-            unitOfWork);
+            unitOfWork,
+            new FakeWalletClient());
 
         var result = await handler.Handle(new SyncUserSessionCommand(), CancellationToken.None);
 
@@ -68,5 +71,59 @@ public sealed class SyncUserSessionHandlerTests
         Assert.Equal(1, repository.UpdateCallCount);
         Assert.Equal("new-name", user.UserName);
         Assert.Equal("new@example.com", user.Email);
+    }
+
+    [Fact]
+    public async Task Handle_WhenWalletIntegrationIsUnavailable_Returns503()
+    {
+        var identityId = Guid.NewGuid();
+        var repository = new FakeRepository<UserModel>();
+        var unitOfWork = new FakeUnitOfWork();
+        unitOfWork.RegisterRepository(repository);
+        var handler = new SyncUserSessionHandler(
+            new FakeUserContext
+            {
+                UserId = identityId,
+                UserName = "hung",
+                Email = "hung@example.com"
+            },
+            unitOfWork,
+            new FakeWalletClient
+            {
+                Result = IntegrationResult<bool>.Failure(IntegrationErrorType.Unavailable, "Wallet service is unavailable.")
+            });
+
+        var result = await handler.Handle(new SyncUserSessionCommand(), CancellationToken.None);
+
+        Assert.False(result.IsSuccess);
+        Assert.Equal(StatusCodes.Status503ServiceUnavailable, result.StatusCode);
+        Assert.Equal("Wallet service is unavailable.", Assert.Single(result.Errors));
+    }
+
+    [Fact]
+    public async Task Handle_WhenWalletIntegrationIsMisconfigured_Returns503()
+    {
+        var identityId = Guid.NewGuid();
+        var repository = new FakeRepository<UserModel>();
+        var unitOfWork = new FakeUnitOfWork();
+        unitOfWork.RegisterRepository(repository);
+        var handler = new SyncUserSessionHandler(
+            new FakeUserContext
+            {
+                UserId = identityId,
+                UserName = "hung",
+                Email = "hung@example.com"
+            },
+            unitOfWork,
+            new FakeWalletClient
+            {
+                Result = IntegrationResult<bool>.Failure(IntegrationErrorType.InvalidConfiguration, "Wallet integration is not configured.")
+            });
+
+        var result = await handler.Handle(new SyncUserSessionCommand(), CancellationToken.None);
+
+        Assert.False(result.IsSuccess);
+        Assert.Equal(StatusCodes.Status503ServiceUnavailable, result.StatusCode);
+        Assert.Equal("Wallet integration is not configured.", Assert.Single(result.Errors));
     }
 }

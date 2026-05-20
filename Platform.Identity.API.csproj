@@ -24,6 +24,9 @@
     <Protobuf Include="..\Platform.Contracts\Protos\Identity\identity_integration.proto"
               GrpcServices="Server"
               AdditionalImportDirs="..\Platform.Contracts\Protos" />
+    <Protobuf Include="..\Platform.Contracts\Protos\Wallet\wallet_integration.proto"
+              GrpcServices="Client"
+              AdditionalImportDirs="..\Platform.Contracts\Protos" />
   </ItemGroup>
 
   <ItemGroup>

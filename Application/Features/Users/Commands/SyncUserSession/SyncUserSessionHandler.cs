@@ -1,6 +1,7 @@
 using Platform.Application.Abstractions.Data;
 using Platform.Application.Messaging;
 using Platform.BuildingBlocks.Responses;
+using Platform.Identity.API.Application.Abstractions.Integrations.Wallets;
 using Platform.Identity.API.Application.Features.Users.Mappers;
 using Platform.Identity.API.Application.Features.Users.Responses;
 using Platform.Identity.API.Domain;
@@ -13,11 +14,13 @@ public sealed class SyncUserSessionHandler : ICommandHandler<SyncUserSessionComm
 {
     private readonly IUserContext _userContext;
     private readonly IUnitOfWork _unitOfWork;
+    private readonly IWalletClient _walletClient;
 
-    public SyncUserSessionHandler(IUserContext userContext, IUnitOfWork unitOfWork)
+    public SyncUserSessionHandler(IUserContext userContext, IUnitOfWork unitOfWork, IWalletClient walletClient)
     {
         _userContext = userContext;
         _unitOfWork = unitOfWork;
+        _walletClient = walletClient;
     }
 
     public async Task<Result<UserResponse>> Handle(SyncUserSessionCommand command, CancellationToken cancellationToken)
@@ -47,6 +50,18 @@ public sealed class SyncUserSessionHandler : ICommandHandler<SyncUserSessionComm
                 userModel.UpdateIdentity(user);
                 _unitOfWork.GetRepository<UserModel>().Update(userModel);
             }
+        }
+
+        var walletResult = await _walletClient.EnsureWalletAsync(identityId.Value, cancellationToken);
+        if (!walletResult.IsSuccess)
+        {
+            return walletResult.ErrorType switch
+            {
+                IntegrationErrorType.InvalidConfiguration => Result<UserResponse>.Failure(StatusCodes.Status503ServiceUnavailable, walletResult.Error ?? "Wallet integration is not configured."),
+                IntegrationErrorType.Unavailable => Result<UserResponse>.Failure(StatusCodes.Status503ServiceUnavailable, walletResult.Error ?? "Wallet service is unavailable."),
+                IntegrationErrorType.Unauthorized => Result<UserResponse>.Failure(StatusCodes.Status503ServiceUnavailable, walletResult.Error ?? "Wallet service rejected the request."),
+                _ => Result<UserResponse>.Failure(StatusCodes.Status502BadGateway, walletResult.Error ?? "Wallet integration failed.")
+            };
         }
 
         return Result<UserResponse>.Success(user.ToResponse());

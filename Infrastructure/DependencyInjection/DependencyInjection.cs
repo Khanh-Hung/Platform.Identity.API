@@ -7,8 +7,12 @@ using System.Reflection;
 using Platform.BuildingBlocks.DependencyInjection;
 using Platform.Infrastructure.Data;
 using Platform.Identity.API.Application.Abstractions.Users;
+using Platform.Identity.API.Application.Abstractions.Integrations.Wallets;
 using Platform.Identity.API.Application.Features.Users.Services;
 using Platform.Identity.API.Infrastructure.Keycloak;
+using Platform.Identity.API.Infrastructure.Configurations;
+using Platform.Identity.API.Infrastructure.Integrations.Wallets;
+using Platform.Wallet.Grpc;
 
 namespace Platform.Identity.API.Infrastructure.DependencyInjection
 {
@@ -25,6 +29,16 @@ namespace Platform.Identity.API.Infrastructure.DependencyInjection
             services.AddApplication(assembly);
             services.AddSystemContext();
             services.AddScoped<IUserReadService, UserReadService>();
+            services.AddOptions<WalletClientOptions>()
+                .Bind(configuration.GetSection("Integrations:Wallet"))
+                .Validate(options => !string.IsNullOrWhiteSpace(options.Address), "Integrations:Wallet:Address is required.")
+                .ValidateOnStart();
+            services.AddGrpcClient<WalletIntegration.WalletIntegrationClient>((sp, options) =>
+            {
+                var walletOptions = sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<WalletClientOptions>>().Value;
+                options.Address = new Uri(walletOptions.Address);
+            });
+            services.AddScoped<IWalletClient, WalletClient>();
             services.Configure<KeycloakAdminOptions>(configuration.GetSection(KeycloakAdminOptions.SectionName));
             services.AddHttpClient<IKeycloakAdminClient, KeycloakAdminClient>((sp, client) =>
             {
