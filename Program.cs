@@ -1,4 +1,4 @@
-using Microsoft.EntityFrameworkCore;
+using Platform.Application.DependencyInjection;
 using Platform.Api.Extensions;
 using Platform.Identity.API.Infrastructure.Data;
 using Platform.Identity.API.Infrastructure.DependencyInjection;
@@ -6,7 +6,8 @@ using Platform.Identity.API.Presentation.Grpc;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddIdentityServices(builder.Configuration, typeof(Program).Assembly);
+builder.Services.AddApplication(typeof(Program).Assembly);
+builder.Services.AddIdentityInfrastructure(builder.Configuration);
 builder.Services.AddControllers();
 builder.Services.AddGrpc();
 builder.Services.AddPlatformRuntime();
@@ -18,6 +19,7 @@ var app = builder.Build();
 await app.ApplyMigrationsAsync<IdentityDbContext>();
 
 app.UsePlatformRuntime();
+app.UseHttpsRedirection();
 app.UsePlatformSwagger();
 app.UsePlatformAuthentication();
 
