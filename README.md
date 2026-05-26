@@ -18,3 +18,4 @@
 ## Notes
 
 - Endpoint `users/roles` yeu cau role admin.
+- `Platform.MerchantUI` hien dang dung `GET /api/identity/users/me` de hydrate trang account va thong tin nguoi dung dang nhap.
