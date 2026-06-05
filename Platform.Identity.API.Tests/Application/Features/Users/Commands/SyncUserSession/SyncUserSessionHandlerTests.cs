@@ -29,6 +29,7 @@ public sealed class SyncUserSessionHandlerTests
         var repository = new FakeRepository<UserModel>();
         var unitOfWork = new FakeUnitOfWork();
         unitOfWork.RegisterRepository(repository);
+        var command = new SyncUserSessionCommand();
         var handler = new SyncUserSessionHandler(
             new FakeUserContext
             {
@@ -39,12 +40,13 @@ public sealed class SyncUserSessionHandlerTests
             unitOfWork,
             new FakeWalletClient());
 
-        var result = await handler.Handle(new SyncUserSessionCommand(), CancellationToken.None);
+        var result = await handler.Handle(command, CancellationToken.None);
 
         Assert.True(result.IsSuccess);
         Assert.Equal(1, repository.AddCallCount);
         var created = Assert.Single(repository.Entities);
         Assert.Equal(identityId, created.IdentityId);
+        Assert.Single(command.PreCommitEvents);
     }
 
     [Fact]
@@ -55,6 +57,7 @@ public sealed class SyncUserSessionHandlerTests
         var repository = new FakeRepository<UserModel>(user);
         var unitOfWork = new FakeUnitOfWork();
         unitOfWork.RegisterRepository(repository);
+        var command = new SyncUserSessionCommand();
         var handler = new SyncUserSessionHandler(
             new FakeUserContext
             {
@@ -65,12 +68,13 @@ public sealed class SyncUserSessionHandlerTests
             unitOfWork,
             new FakeWalletClient());
 
-        var result = await handler.Handle(new SyncUserSessionCommand(), CancellationToken.None);
+        var result = await handler.Handle(command, CancellationToken.None);
 
         Assert.True(result.IsSuccess);
         Assert.Equal(1, repository.UpdateCallCount);
         Assert.Equal("new-name", user.UserName);
         Assert.Equal("new@example.com", user.Email);
+        Assert.Single(command.PreCommitEvents);
     }
 
     [Fact]

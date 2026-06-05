@@ -2,7 +2,9 @@ using Platform.Application.Abstractions.Data;
 using Platform.Application.Messaging;
 using Platform.BuildingBlocks.Responses;
 using Platform.Identity.API.Application.Abstractions.Integrations.Wallets;
+using Platform.Identity.API.Application.Features.Users.Constants;
 using Platform.Identity.API.Application.Features.Users.Mappers;
+using Platform.Identity.API.Application.Features.Users.Notifications;
 using Platform.Identity.API.Application.Features.Users.Responses;
 using Platform.Identity.API.Domain;
 using Platform.Identity.API.Infrastructure.Persistence.Models;
@@ -16,7 +18,10 @@ public sealed class SyncUserSessionHandler : ICommandHandler<SyncUserSessionComm
     private readonly IUnitOfWork _unitOfWork;
     private readonly IWalletClient _walletClient;
 
-    public SyncUserSessionHandler(IUserContext userContext, IUnitOfWork unitOfWork, IWalletClient walletClient)
+    public SyncUserSessionHandler(
+        IUserContext userContext,
+        IUnitOfWork unitOfWork,
+        IWalletClient walletClient)
     {
         _userContext = userContext;
         _unitOfWork = unitOfWork;
@@ -27,10 +32,10 @@ public sealed class SyncUserSessionHandler : ICommandHandler<SyncUserSessionComm
     {
         var identityId = _userContext.UserId;
         if (identityId is null)
-            return Result<UserResponse>.Failure(StatusCodes.Status401Unauthorized, "Current user is invalid.");
+            return Result<UserResponse>.Failure(StatusCodes.Status401Unauthorized, UserErrorMessages.CurrentUserInvalid);
 
         if (string.IsNullOrWhiteSpace(_userContext.UserName) || string.IsNullOrWhiteSpace(_userContext.Email))
-            return Result<UserResponse>.Failure(StatusCodes.Status401Unauthorized, "Current user token data is invalid.");
+            return Result<UserResponse>.Failure(StatusCodes.Status401Unauthorized, UserErrorMessages.CurrentUserTokenDataInvalid);
 
         var userModel = await _unitOfWork.GetRepository<UserModel>()
             .FindAsync(x => x.IdentityId == identityId.Value, false, cancellationToken);
@@ -57,12 +62,15 @@ public sealed class SyncUserSessionHandler : ICommandHandler<SyncUserSessionComm
         {
             return walletResult.ErrorType switch
             {
-                IntegrationErrorType.InvalidConfiguration => Result<UserResponse>.Failure(StatusCodes.Status503ServiceUnavailable, walletResult.Error ?? "Wallet integration is not configured."),
-                IntegrationErrorType.Unavailable => Result<UserResponse>.Failure(StatusCodes.Status503ServiceUnavailable, walletResult.Error ?? "Wallet service is unavailable."),
-                IntegrationErrorType.Unauthorized => Result<UserResponse>.Failure(StatusCodes.Status503ServiceUnavailable, walletResult.Error ?? "Wallet service rejected the request."),
-                _ => Result<UserResponse>.Failure(StatusCodes.Status502BadGateway, walletResult.Error ?? "Wallet integration failed.")
+                IntegrationErrorType.InvalidConfiguration => Result<UserResponse>.Failure(StatusCodes.Status503ServiceUnavailable, walletResult.Error ?? UserErrorMessages.WalletIntegrationNotConfigured),
+                IntegrationErrorType.Unavailable => Result<UserResponse>.Failure(StatusCodes.Status503ServiceUnavailable, walletResult.Error ?? UserErrorMessages.WalletServiceUnavailable),
+                IntegrationErrorType.Unauthorized => Result<UserResponse>.Failure(StatusCodes.Status503ServiceUnavailable, walletResult.Error ?? UserErrorMessages.WalletServiceRejectedRequest),
+                _ => Result<UserResponse>.Failure(StatusCodes.Status502BadGateway, walletResult.Error ?? UserErrorMessages.WalletIntegrationFailed)
             };
         }
+
+        command.PreCommitEvents.Add(
+            IdentityUserSyncedOutboxNotification.Create(identityId.Value, user.UserName, user.Email));
 
         return Result<UserResponse>.Success(user.ToResponse());
     }

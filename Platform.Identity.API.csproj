@@ -32,7 +32,9 @@
   <ItemGroup>
     <ProjectReference Include="..\Platform.Api\Platform.Api.csproj" />
     <ProjectReference Include="..\Platform.Application\Platform.Application.csproj" />
+    <ProjectReference Include="..\Platform.Contracts\Platform.Contracts.csproj" />
     <ProjectReference Include="..\Platform.Infrastructure\Platform.Infrastructure.csproj" />
+    <ProjectReference Include="..\Platform.Messaging\Platform.Messaging.csproj" />
     <ProjectReference Include="..\Platform.SystemContext\Platform.SystemContext.csproj" />
     <ProjectReference Include="..\Platform.SharedKernel\Platform.SharedKernel.csproj" />
     <ProjectReference Include="..\Platform.BuildingBlocks\Platform.BuildingBlocks.csproj" />

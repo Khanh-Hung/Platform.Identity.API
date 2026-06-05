@@ -11,9 +11,12 @@ namespace Platform.Identity.API.Infrastructure.Data
         {
         }
         public DbSet<UserModel> Users { get; set; }
+        public DbSet<OutboxMessageModel> OutboxMessages { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<UserModel>().HasIndex(u => u.IdentityId).IsUnique();
+            modelBuilder.Entity<OutboxMessageModel>().HasIndex(x => x.ProcessedAt);
+            modelBuilder.Entity<OutboxMessageModel>().HasIndex(x => x.NextRetryAt);
 
             base.OnModelCreating(modelBuilder);
         }
