@@ -124,7 +124,7 @@ public sealed class OutboxDispatcher : BackgroundService
     {
         switch (outboxMessage.MessageType)
         {
-            case OutboxMessageTypes.IdentityUserSynced:
+            case IdentityMessageTypes.IdentityUserSynced:
                 var message = JsonSerializer.Deserialize<IdentityUserSynced>(outboxMessage.Payload, JsonOptions)
                     ?? throw new InvalidOperationException("IdentityUserSynced payload is invalid.");
                 await publisher.PublishAsync(options.Topic, message.UserId.ToString(), message, cancellationToken);
@@ -144,7 +144,7 @@ public sealed class OutboxDispatcher : BackgroundService
     {
         switch (outboxMessage.MessageType)
         {
-            case OutboxMessageTypes.IdentityUserSynced:
+            case IdentityMessageTypes.IdentityUserSynced:
                 var message = JsonSerializer.Deserialize<IdentityUserSynced>(outboxMessage.Payload, JsonOptions)
                     ?? throw new InvalidOperationException("IdentityUserSynced payload is invalid.");
 

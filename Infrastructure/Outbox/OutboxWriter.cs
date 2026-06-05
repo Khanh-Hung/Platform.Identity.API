@@ -18,7 +18,7 @@ public sealed class OutboxWriter : IOutboxWriter
 
     public Task EnqueueUserSyncedAsync(IdentityUserSynced message, CancellationToken cancellationToken = default)
     {
-        return EnqueueAsync(OutboxMessageTypes.IdentityUserSynced, message, cancellationToken);
+        return EnqueueAsync(IdentityMessageTypes.IdentityUserSynced, message, cancellationToken);
     }
 
     private async Task EnqueueAsync<TMessage>(string messageType, TMessage message, CancellationToken cancellationToken)

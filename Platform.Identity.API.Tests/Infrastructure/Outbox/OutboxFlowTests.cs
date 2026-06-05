@@ -31,7 +31,7 @@ public sealed class OutboxFlowTests
         {
             var dbContext = scope.ServiceProvider.GetRequiredService<IdentityDbContext>();
             var outboxMessage = await dbContext.OutboxMessages.SingleAsync();
-            Assert.Equal(OutboxMessageTypes.IdentityUserSynced, outboxMessage.MessageType);
+            Assert.Equal(IdentityMessageTypes.IdentityUserSynced, outboxMessage.MessageType);
             Assert.Null(outboxMessage.ProcessedAt);
         }
 
@@ -69,7 +69,7 @@ public sealed class OutboxFlowTests
         var deadLetter = Assert.Single(
             publisher.PublishedMessages.Where(x => x.Topic == "identity.user-provisioned.dlt"));
         var envelope = Assert.IsType<IdentityUserSyncedDeadLetterEnvelope>(deadLetter.Message);
-        Assert.Equal(OutboxMessageTypes.IdentityUserSynced, envelope.MessageType);
+        Assert.Equal(IdentityMessageTypes.IdentityUserSynced, envelope.MessageType);
         Assert.Equal("hung@example.com", envelope.Payload.Email);
 
         using var scope = provider.CreateScope();
