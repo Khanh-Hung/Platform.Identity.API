@@ -109,9 +109,10 @@ public sealed class OutboxFlowTests
         int maxRetryCount = 3)
     {
         var services = new ServiceCollection();
+        var databaseName = Guid.NewGuid().ToString("N");
         services.AddLogging();
         services.AddDbContext<IdentityDbContext>(options =>
-            options.UseInMemoryDatabase(Guid.NewGuid().ToString("N")));
+            options.UseInMemoryDatabase(databaseName));
         services.AddScoped<BaseDbContext>(sp => sp.GetRequiredService<IdentityDbContext>());
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped<IOutboxWriter, OutboxWriter>();
