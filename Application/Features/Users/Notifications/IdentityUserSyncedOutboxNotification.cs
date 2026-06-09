@@ -21,7 +21,7 @@ public sealed class IdentityUserSyncedOutboxNotification : INotification
             UserId = userId,
             UserName = userName,
             Email = email,
-            OccurredAtUtc = Clock.Now
+            OccurredAt = Clock.Now
         });
     }
 }

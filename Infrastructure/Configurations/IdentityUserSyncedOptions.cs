@@ -1,8 +1,7 @@
+using Platform.Messaging.Configurations;
+
 namespace Platform.Identity.API.Infrastructure.Configurations;
 
-public sealed class IdentityUserSyncedOptions
+public sealed class IdentityUserSyncedOptions : KafkaTopicRetryOptions
 {
-    public string Topic { get; set; } = string.Empty;
-    public string DeadLetterTopic { get; set; } = string.Empty;
-    public int? MaxRetryCount { get; set; }
 }

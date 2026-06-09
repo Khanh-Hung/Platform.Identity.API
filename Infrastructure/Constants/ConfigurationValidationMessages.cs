@@ -11,5 +11,4 @@ public static class ConfigurationValidationMessages
     public const string OutboxCleanupIntervalInvalid = "Messaging:Outbox:CleanupIntervalMinutes must be greater than zero.";
     public const string OutboxProcessedRetentionInvalid = "Messaging:Outbox:ProcessedRetentionDays must be greater than zero.";
     public const string OutboxCleanupBatchSizeInvalid = "Messaging:Outbox:CleanupBatchSize must be greater than zero.";
-    public const string WalletIntegrationAddressRequired = "Integrations:Wallet:Address is required.";
 }

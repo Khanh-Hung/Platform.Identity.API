@@ -104,6 +104,31 @@ public sealed class OutboxFlowTests
         Assert.Equal("Publishing to identity.user-provisioned failed.", outboxMessage.Error);
     }
 
+    [Fact]
+    public async Task OutboxDispatcher_ClaimLease_PreventsImmediateReclaimOfSameMessage()
+    {
+        var services = CreateServices();
+        using var provider = services.BuildServiceProvider();
+
+        await EnqueueNotificationAsync(provider, Guid.NewGuid(), "hung", "hung@example.com");
+
+        using var scope = provider.CreateScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<IdentityDbContext>();
+        var claimMethod = typeof(OutboxDispatcher)
+            .GetMethod("ClaimDueMessagesAsync", BindingFlags.Static | BindingFlags.NonPublic)!;
+
+        var firstClaimTask = (Task)claimMethod.Invoke(null, [dbContext, 20, CancellationToken.None])!;
+        await firstClaimTask;
+        var firstClaim = GetTaskResult(firstClaimTask);
+
+        var secondClaimTask = (Task)claimMethod.Invoke(null, [dbContext, 20, CancellationToken.None])!;
+        await secondClaimTask;
+        var secondClaim = GetTaskResult(secondClaimTask);
+
+        Assert.Single(firstClaim);
+        Assert.Empty(secondClaim);
+    }
+
     private static ServiceCollection CreateServices(
         FakeKafkaMessagePublisher? publisher = null,
         int maxRetryCount = 3)
@@ -159,6 +184,7 @@ public sealed class OutboxFlowTests
     {
         var dispatcher = new OutboxDispatcher(
             provider.GetRequiredService<IServiceScopeFactory>(),
+            provider.GetRequiredService<IOptions<IdentityUserSyncedOptions>>(),
             provider.GetRequiredService<IOptions<OutboxProcessingOptions>>(),
             NullLogger<OutboxDispatcher>.Instance);
 
@@ -166,6 +192,14 @@ public sealed class OutboxFlowTests
             .GetMethod("DispatchBatchAsync", BindingFlags.Instance | BindingFlags.NonPublic)!;
 
         await (Task)method.Invoke(dispatcher, [CancellationToken.None])!;
+    }
+
+    private static IReadOnlyCollection<object> GetTaskResult(Task task)
+    {
+        var resultProperty = task.GetType().GetProperty("Result", BindingFlags.Instance | BindingFlags.Public)!;
+        return ((System.Collections.IEnumerable)resultProperty.GetValue(task)!)
+            .Cast<object>()
+            .ToArray();
     }
 
     private sealed class FakeKafkaMessagePublisher : IKafkaMessagePublisher

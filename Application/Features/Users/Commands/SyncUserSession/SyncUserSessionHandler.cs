@@ -1,7 +1,6 @@
 using Platform.Application.Abstractions.Data;
 using Platform.Application.Messaging;
 using Platform.BuildingBlocks.Responses;
-using Platform.Identity.API.Application.Abstractions.Integrations.Wallets;
 using Platform.Identity.API.Application.Features.Users.Constants;
 using Platform.Identity.API.Application.Features.Users.Mappers;
 using Platform.Identity.API.Application.Features.Users.Notifications;
@@ -16,16 +15,13 @@ public sealed class SyncUserSessionHandler : ICommandHandler<SyncUserSessionComm
 {
     private readonly IUserContext _userContext;
     private readonly IUnitOfWork _unitOfWork;
-    private readonly IWalletClient _walletClient;
 
     public SyncUserSessionHandler(
         IUserContext userContext,
-        IUnitOfWork unitOfWork,
-        IWalletClient walletClient)
+        IUnitOfWork unitOfWork)
     {
         _userContext = userContext;
         _unitOfWork = unitOfWork;
-        _walletClient = walletClient;
     }
 
     public async Task<Result<UserResponse>> Handle(SyncUserSessionCommand command, CancellationToken cancellationToken)
@@ -55,18 +51,6 @@ public sealed class SyncUserSessionHandler : ICommandHandler<SyncUserSessionComm
                 userModel.UpdateIdentity(user);
                 _unitOfWork.GetRepository<UserModel>().Update(userModel);
             }
-        }
-
-        var walletResult = await _walletClient.EnsureWalletAsync(identityId.Value, cancellationToken);
-        if (!walletResult.IsSuccess)
-        {
-            return walletResult.ErrorType switch
-            {
-                IntegrationErrorType.InvalidConfiguration => Result<UserResponse>.Failure(StatusCodes.Status503ServiceUnavailable, walletResult.Error ?? UserErrorMessages.WalletIntegrationNotConfigured),
-                IntegrationErrorType.Unavailable => Result<UserResponse>.Failure(StatusCodes.Status503ServiceUnavailable, walletResult.Error ?? UserErrorMessages.WalletServiceUnavailable),
-                IntegrationErrorType.Unauthorized => Result<UserResponse>.Failure(StatusCodes.Status503ServiceUnavailable, walletResult.Error ?? UserErrorMessages.WalletServiceRejectedRequest),
-                _ => Result<UserResponse>.Failure(StatusCodes.Status502BadGateway, walletResult.Error ?? UserErrorMessages.WalletIntegrationFailed)
-            };
         }
 
         command.PreCommitEvents.Add(
