@@ -67,7 +67,8 @@ public sealed class OutboxFlowTests
         await DispatchOnceAsync(provider);
 
         var deadLetter = Assert.Single(
-            publisher.PublishedMessages.Where(x => x.Topic == "identity.user-provisioned.dlt"));
+            publisher.PublishedMessages,
+            x => x.Topic == "identity.user-provisioned.dlt");
         var envelope = Assert.IsType<IdentityUserSyncedDeadLetterEnvelope>(deadLetter.Message);
         Assert.Equal(IdentityMessageTypes.IdentityUserSynced, envelope.MessageType);
         Assert.Equal("hung@example.com", envelope.Payload.Email);

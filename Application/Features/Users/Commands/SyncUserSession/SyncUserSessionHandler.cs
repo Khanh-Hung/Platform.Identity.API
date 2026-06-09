@@ -37,10 +37,12 @@ public sealed class SyncUserSessionHandler : ICommandHandler<SyncUserSessionComm
             .FindAsync(x => x.IdentityId == identityId.Value, false, cancellationToken);
 
         User user;
+        var shouldPublishUserSyncedEvent = false;
         if (userModel is null)
         {
             user = User.Create(identityId.Value, _userContext.UserName, _userContext.Email);
             await _unitOfWork.GetRepository<UserModel>().AddAsync(user.ToPersistence(), cancellationToken);
+            shouldPublishUserSyncedEvent = true;
         }
         else
         {
@@ -50,11 +52,15 @@ public sealed class SyncUserSessionHandler : ICommandHandler<SyncUserSessionComm
                 user.SyncIdentity(_userContext.UserName, _userContext.Email);
                 userModel.UpdateIdentity(user);
                 _unitOfWork.GetRepository<UserModel>().Update(userModel);
+                shouldPublishUserSyncedEvent = true;
             }
         }
 
-        command.PreCommitEvents.Add(
-            IdentityUserSyncedOutboxNotification.Create(identityId.Value, user.UserName, user.Email));
+        if (shouldPublishUserSyncedEvent)
+        {
+            command.PreCommitEvents.Add(
+                IdentityUserSyncedOutboxNotification.Create(identityId.Value, user.UserName, user.Email));
+        }
 
         return Result<UserResponse>.Success(user.ToResponse());
     }

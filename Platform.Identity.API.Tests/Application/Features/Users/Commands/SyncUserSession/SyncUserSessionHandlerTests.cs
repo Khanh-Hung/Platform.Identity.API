@@ -75,4 +75,30 @@ public sealed class SyncUserSessionHandlerTests
         Assert.Single(command.PreCommitEvents);
     }
 
+    [Fact]
+    public async Task Handle_WhenIdentityDataIsUnchanged_DoesNotQueueOutboxEvent()
+    {
+        var identityId = Guid.NewGuid();
+        var user = IdentityFixtures.CreateUserModel(identityId: identityId, userName: "hung", email: "hung@example.com");
+        var repository = new FakeRepository<UserModel>(user);
+        var unitOfWork = new FakeUnitOfWork();
+        unitOfWork.RegisterRepository(repository);
+        var command = new SyncUserSessionCommand();
+        var handler = new SyncUserSessionHandler(
+            new FakeUserContext
+            {
+                UserId = identityId,
+                UserName = "hung",
+                Email = "hung@example.com"
+            },
+            unitOfWork);
+
+        var result = await handler.Handle(command, CancellationToken.None);
+
+        Assert.True(result.IsSuccess);
+        Assert.Equal(0, repository.AddCallCount);
+        Assert.Equal(0, repository.UpdateCallCount);
+        Assert.Empty(command.PreCommitEvents);
+    }
+
 }
