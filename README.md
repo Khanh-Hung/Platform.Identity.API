@@ -1,5 +1,12 @@
 # Platform.Identity.API
 
+## Kafka config
+
+- Local development defaults live in `appsettings.Development.json`.
+- Base schema stays in `appsettings.json` with empty values only.
+- Deploy/runtime values come from `Platform.IaC/docker-compose.yml` and environment variables.
+- Kafka consumer offset reset is configured through `Kafka:ConsumerAutoOffsetReset` or `Kafka__ConsumerAutoOffsetReset`.
+
 ## Authenticated
 
 - [x] `GET /api/identity/users/me` - `Platform.MerchantUI/src/features/account/hooks/use-account.ts`
