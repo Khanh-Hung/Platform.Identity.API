@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Http;
+using Platform.BuildingBlocks.Responses;
 using Platform.Identity.API.Application.Features.Users.Queries.GetCurrentUser;
 using Platform.Identity.API.Application.Features.Users.Responses;
 using Platform.Identity.API.Tests.Testing;
@@ -19,7 +20,8 @@ public sealed class GetCurrentUserHandlerTests
                 UserName = null,
                 Email = "hung@example.com"
             },
-            new FakeUserReadService());
+            new FakeUserReadService(),
+            new FakeSender());
 
         var result = await handler.Handle(new GetCurrentUserQuery(), CancellationToken.None);
 
@@ -39,7 +41,11 @@ public sealed class GetCurrentUserHandlerTests
                 UserName = "hung",
                 Email = "hung@example.com"
             },
-            new FakeUserReadService());
+            new FakeUserReadService(),
+            new FakeSender
+            {
+                SyncUserSessionResult = Result<UserResponse>.Failure(StatusCodes.Status404NotFound, "User profile not found.")
+            });
 
         var result = await handler.Handle(new GetCurrentUserQuery(), CancellationToken.None);
 
@@ -48,7 +54,7 @@ public sealed class GetCurrentUserHandlerTests
     }
 
     [Fact]
-    public async Task Handle_WhenProfileExists_ReturnsCurrentUser()
+    public async Task Handle_WhenProfileIsMissing_SyncsSessionAndReturnsCurrentUser()
     {
         var identityId = Guid.NewGuid();
         var response = new CurrentUserResponse
@@ -66,11 +72,64 @@ public sealed class GetCurrentUserHandlerTests
                 UserName = "hung",
                 Email = "hung@example.com"
             },
-            new FakeUserReadService { CurrentUser = response });
+            new FakeUserReadServiceSequence(null, response),
+            new FakeSender());
 
         var result = await handler.Handle(new GetCurrentUserQuery(), CancellationToken.None);
 
         Assert.True(result.IsSuccess);
         Assert.Equal(identityId, result.Value.IdentityId);
+    }
+
+    [Fact]
+    public async Task Handle_WhenProfileExists_ReturnsCurrentUserWithoutSync()
+    {
+        var identityId = Guid.NewGuid();
+        var response = new CurrentUserResponse
+        {
+            Id = Guid.NewGuid(),
+            IdentityId = identityId,
+            UserName = "hung",
+            Email = "hung@example.com"
+        };
+        var sender = new FakeSender();
+        var handler = new GetCurrentUserHandler(
+            new FakeUserContext
+            {
+                UserId = identityId,
+                IsAuthenticated = true,
+                UserName = "hung",
+                Email = "hung@example.com"
+            },
+            new FakeUserReadService { CurrentUser = response },
+            sender);
+
+        var result = await handler.Handle(new GetCurrentUserQuery(), CancellationToken.None);
+
+        Assert.True(result.IsSuccess);
+        Assert.Equal(identityId, result.Value.IdentityId);
+        Assert.Equal(0, sender.SyncUserSessionCallCount);
+    }
+
+    private sealed class FakeUserReadServiceSequence : Platform.Identity.API.Application.Abstractions.Users.IUserReadService
+    {
+        private readonly Queue<CurrentUserResponse?> _responses;
+
+        public FakeUserReadServiceSequence(params CurrentUserResponse?[] responses)
+        {
+            _responses = new Queue<CurrentUserResponse?>(responses);
+        }
+
+        public Task<UserResponse?> GetUserByIdAsync(Guid userId, CancellationToken cancellationToken)
+            => Task.FromResult<UserResponse?>(null);
+
+        public Task<CurrentUserResponse?> GetCurrentUserAsync(Guid identityId, CancellationToken cancellationToken)
+        {
+            var response = _responses.Count > 0 ? _responses.Dequeue() : null;
+            return Task.FromResult(response);
+        }
+
+        public Task<Platform.Identity.API.Application.Abstractions.Users.UserEmailProfile?> GetUserEmailProfileAsync(Guid userId, CancellationToken cancellationToken)
+            => Task.FromResult<Platform.Identity.API.Application.Abstractions.Users.UserEmailProfile?>(null);
     }
 }

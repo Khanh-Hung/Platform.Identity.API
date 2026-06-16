@@ -1,9 +1,11 @@
 using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore.Storage;
+using MediatR;
 using Platform.Application.Abstractions.Data;
 using Platform.BuildingBlocks.Responses;
 using Platform.Domain.Common;
 using Platform.Identity.API.Application.Abstractions.Users;
+using Platform.Identity.API.Application.Features.Users.Commands.SyncUserSession;
 using Platform.Identity.API.Application.Features.Users.Responses;
 using Platform.Identity.API.Infrastructure.Persistence.Models;
 using Platform.SystemContext.Abstractions;
@@ -128,6 +130,49 @@ internal sealed class FakeKeycloakAdminClient : IKeycloakAdminClient
         LastUserId = userId;
         LastRoleName = roleName;
         return Task.CompletedTask;
+    }
+}
+
+internal sealed class FakeSender : ISender
+{
+    public Result<UserResponse> SyncUserSessionResult { get; init; } = Result<UserResponse>.Success(new UserResponse
+    {
+        Id = Guid.NewGuid(),
+        IdentityId = Guid.NewGuid(),
+        UserName = "hung",
+        Email = "hung@example.com"
+    });
+    public int SyncUserSessionCallCount { get; private set; }
+
+    public Task<TResponse> Send<TResponse>(IRequest<TResponse> request, CancellationToken cancellationToken = default)
+    {
+        if (request is SyncUserSessionCommand)
+        {
+            SyncUserSessionCallCount++;
+            return Task.FromResult((TResponse)(object)SyncUserSessionResult);
+        }
+
+        throw new NotSupportedException($"Request {request.GetType().Name} is not supported.");
+    }
+
+    public Task Send<TRequest>(TRequest request, CancellationToken cancellationToken = default) where TRequest : IRequest
+    {
+        throw new NotSupportedException($"Request {request?.GetType().Name ?? typeof(TRequest).Name} is not supported.");
+    }
+
+    public Task<object?> Send(object request, CancellationToken cancellationToken = default)
+    {
+        throw new NotSupportedException();
+    }
+
+    public IAsyncEnumerable<TResponse> CreateStream<TResponse>(IStreamRequest<TResponse> request, CancellationToken cancellationToken = default)
+    {
+        throw new NotSupportedException();
+    }
+
+    public IAsyncEnumerable<object?> CreateStream(object request, CancellationToken cancellationToken = default)
+    {
+        throw new NotSupportedException();
     }
 }
 

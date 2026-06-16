@@ -39,6 +39,8 @@
   <ItemGroup>
     <Compile Include="..\Platform.Contracts\Messages\Identity\IdentityMessageTypes.cs"
              Link="Contracts\Messages\Identity\IdentityMessageTypes.cs" />
+    <Compile Include="..\Platform.Contracts\Messages\Identity\IdentityUserRegistered.cs"
+             Link="Contracts\Messages\Identity\IdentityUserRegistered.cs" />
     <Compile Include="..\Platform.Contracts\Messages\Identity\IdentityUserSynced.cs"
              Link="Contracts\Messages\Identity\IdentityUserSynced.cs" />
     <Compile Include="..\Platform.Contracts\Grpc\ResponseStatusExtensions.cs"

@@ -5,13 +5,15 @@ using Platform.SystemContext.DependencyInjection;
 using Platform.BuildingBlocks.DependencyInjection;
 using Platform.Infrastructure.Data;
 using Platform.Identity.API.Application.Abstractions.Users;
-using Platform.Identity.API.Application.Abstractions.Messaging;
 using Platform.Identity.API.Application.Features.Users.Services;
 using Platform.Identity.API.Infrastructure.Keycloak;
 using Platform.Identity.API.Infrastructure.Configurations;
 using Platform.Identity.API.Infrastructure.Constants;
 using Platform.Identity.API.Infrastructure.Outbox;
+using Platform.Identity.API.Infrastructure.Persistence.Inbox;
 using Platform.Messaging.DependencyInjection;
+using Platform.Identity.API.Application.Abstractions.Messaging;
+using Platform.Identity.API.Consumers.Kafka;
 
 namespace Platform.Identity.API.Infrastructure.DependencyInjection;
 
@@ -27,7 +29,20 @@ public static class DependencyInjection
         services.AddBuildingBlocks();
         services.AddSystemContext();
         services.AddKafkaMessaging(configuration);
+        services.AddScoped<IInboxStore, InboxStore>();
         services.AddScoped<IUserReadService, UserReadService>();
+        services.AddOptions<KeycloakUserRegisteredConsumerOptions>()
+            .Bind(configuration.GetSection(ConfigurationSections.KeycloakUserRegisteredMessaging))
+            .Validate(options => !string.IsNullOrWhiteSpace(options.Topic), ConfigurationValidationMessages.KeycloakUserRegisteredTopicRequired)
+            .Validate(options => !string.IsNullOrWhiteSpace(options.DeadLetterTopic), ConfigurationValidationMessages.KeycloakUserRegisteredDeadLetterTopicRequired)
+            .Validate(options => !string.IsNullOrWhiteSpace(options.GroupId), ConfigurationValidationMessages.KeycloakUserRegisteredGroupIdRequired)
+            .Validate(options => options.MaxRetryCount is > 0, ConfigurationValidationMessages.KeycloakUserRegisteredMaxRetryCountInvalid)
+            .Validate(options => options.BaseRetryDelaySeconds is > 0, ConfigurationValidationMessages.KeycloakUserRegisteredBaseRetryDelayInvalid)
+            .Validate(options => options.MaxRetryDelaySeconds is > 0, ConfigurationValidationMessages.KeycloakUserRegisteredMaxRetryDelayInvalid)
+            .Validate(
+                options => options.MaxRetryDelaySeconds >= options.BaseRetryDelaySeconds,
+                ConfigurationValidationMessages.KeycloakUserRegisteredRetryDelayRangeInvalid)
+            .ValidateOnStart();
         services.AddOptions<IdentityUserSyncedOptions>()
             .Bind(configuration.GetSection(ConfigurationSections.IdentityUserSyncedMessaging))
             .Validate(options => !string.IsNullOrWhiteSpace(options.Topic), ConfigurationValidationMessages.IdentityUserSyncedTopicRequired)
@@ -45,6 +60,7 @@ public static class DependencyInjection
             .Validate(options => options.MaxRetryDelaySeconds >= options.BaseRetryDelaySeconds, "Messaging:Outbox:MaxRetryDelaySeconds must be greater than or equal to BaseRetryDelaySeconds.")
             .ValidateOnStart();
         services.AddScoped<IOutboxWriter, OutboxWriter>();
+        services.AddHostedService<KeycloakUserRegisteredConsumerService>();
         services.AddHostedService<OutboxDispatcher>();
         services.AddHostedService<OutboxCleanupService>();
         services.Configure<KeycloakAdminOptions>(configuration.GetSection(KeycloakAdminOptions.SectionName));
