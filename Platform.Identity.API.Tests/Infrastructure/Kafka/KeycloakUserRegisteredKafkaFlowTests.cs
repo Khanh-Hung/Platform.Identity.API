@@ -12,7 +12,7 @@ using Platform.Contracts.Messages.Identity;
 using Platform.Identity.API.Application.Abstractions.Messaging;
 using Platform.Identity.API.Application.Features.Users.Commands.ProcessKeycloakUserRegisteredMessage;
 using Platform.Identity.API.Application.Features.Users.Notifications;
-using Platform.Identity.API.Consumers.Kafka;
+using Platform.Identity.API.Consumers;
 using Platform.Identity.API.Infrastructure.Configurations;
 using Platform.Identity.API.Infrastructure.Data;
 using Platform.Identity.API.Infrastructure.Outbox;

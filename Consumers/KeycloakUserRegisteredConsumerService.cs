@@ -13,7 +13,7 @@ using Platform.Identity.API.Infrastructure.Configurations;
 using Platform.Identity.API.Infrastructure.Data;
 using Platform.Identity.API.Infrastructure.Persistence.Models;
 
-namespace Platform.Identity.API.Consumers.Kafka;
+namespace Platform.Identity.API.Consumers;
 
 public sealed class KeycloakUserRegisteredConsumerService
     : KafkaJsonConsumerWithPersistentRetryBase<IdentityUserRegistered, KeycloakUserRegisteredConsumerOptions>

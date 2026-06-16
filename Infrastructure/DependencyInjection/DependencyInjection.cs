@@ -13,7 +13,7 @@ using Platform.Identity.API.Infrastructure.Outbox;
 using Platform.Identity.API.Infrastructure.Persistence.Inbox;
 using Platform.Messaging.DependencyInjection;
 using Platform.Identity.API.Application.Abstractions.Messaging;
-using Platform.Identity.API.Consumers.Kafka;
+using Platform.Identity.API.Consumers;
 
 namespace Platform.Identity.API.Infrastructure.DependencyInjection;
 
