@@ -15,6 +15,8 @@
 - [x] `GET /api/identity/users/me` - `Platform.MerchantUI/src/features/account/hooks/use-account.ts`
 - [ ] `GET /api/identity/users/{id}`
 - [x] `POST /api/identity/users/sync` - `Platform.MerchantUI/src/features/account/hooks/use-account.ts`
+- [x] `GET /api/identity/users/me/images/{type}` - `Platform.MerchantUI/src/features/account/hooks/use-account.ts`
+- [ ] `PUT /api/identity/users/me/images/{type}`
 
 ## Admin
 
