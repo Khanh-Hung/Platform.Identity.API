@@ -2,6 +2,7 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Platform.BuildingBlocks.Responses;
+using Platform.Identity.API.Application.Features.UserMedias.Commands.SetImage;
 using Platform.Identity.API.Application.Features.Users.Commands.AssignRealmRole;
 using Platform.Identity.API.Application.Features.Users.Commands.SyncUserSession;
 using Platform.Identity.API.Application.Features.Users.Queries.GetCurrentUser;
@@ -59,6 +60,19 @@ public sealed class UsersController : ControllerBase
     public async Task<IActionResult> AssignRealmRole([FromBody] AssignRealmRoleRequest request, CancellationToken cancellationToken)
     {
         var result = await _sender.Send(new AssignRealmRoleCommand(request), cancellationToken);
+        return result.ToActionResult();
+    }
+
+    /// <summary>
+    /// Sets a user image by type.
+    /// </summary>
+    [HttpPut("me/images/{type}")]
+    public async Task<IActionResult> SetImage(
+        string type,
+        [FromBody] SetUserImageRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await _sender.Send(new SetUserImageCommand(type, request), cancellationToken);
         return result.ToActionResult();
     }
 }
