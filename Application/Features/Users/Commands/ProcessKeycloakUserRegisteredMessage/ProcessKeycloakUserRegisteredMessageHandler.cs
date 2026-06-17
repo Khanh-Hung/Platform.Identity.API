@@ -44,7 +44,7 @@ public sealed class ProcessKeycloakUserRegisteredMessageHandler : ICommandHandle
             if (user.UserName != command.UserName || user.Email != command.Email)
             {
                 user.SyncIdentity(command.UserName, command.Email);
-                userModel.UpdateIdentity(user);
+                userModel.ApplyIdentityState(user);
                 repository.Update(userModel);
                 shouldPublishUserSyncedEvent = true;
             }

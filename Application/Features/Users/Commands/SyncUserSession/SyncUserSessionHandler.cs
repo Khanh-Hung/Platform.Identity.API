@@ -50,7 +50,7 @@ public sealed class SyncUserSessionHandler : ICommandHandler<SyncUserSessionComm
             if (user.UserName != _userContext.UserName || user.Email != _userContext.Email)
             {
                 user.SyncIdentity(_userContext.UserName, _userContext.Email);
-                userModel.UpdateIdentity(user);
+                userModel.ApplyIdentityState(user);
                 _unitOfWork.GetRepository<UserModel>().Update(userModel);
                 shouldPublishUserSyncedEvent = true;
             }

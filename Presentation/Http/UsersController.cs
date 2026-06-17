@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Platform.BuildingBlocks.Responses;
 using Platform.Identity.API.Application.Features.UserMedias.Commands.SetImage;
+using Platform.Identity.API.Application.Features.UserMedias.Queries.GetImage;
 using Platform.Identity.API.Application.Features.Users.Commands.AssignRealmRole;
 using Platform.Identity.API.Application.Features.Users.Commands.SyncUserSession;
 using Platform.Identity.API.Application.Features.Users.Queries.GetCurrentUser;
@@ -60,6 +61,16 @@ public sealed class UsersController : ControllerBase
     public async Task<IActionResult> AssignRealmRole([FromBody] AssignRealmRoleRequest request, CancellationToken cancellationToken)
     {
         var result = await _sender.Send(new AssignRealmRoleCommand(request), cancellationToken);
+        return result.ToActionResult();
+    }
+
+    /// <summary>
+    /// Gets a user image by type.
+    /// </summary>
+    [HttpGet("me/images/{type}")]
+    public async Task<IActionResult> GetImage(string type, CancellationToken cancellationToken)
+    {
+        var result = await _sender.Send(new GetUserImageQuery(type), cancellationToken);
         return result.ToActionResult();
     }
 

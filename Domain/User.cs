@@ -7,7 +7,6 @@ namespace Platform.Identity.API.Domain
         public Guid IdentityId { get; private set; } = default;
         public string UserName { get; private set; } = null!;
         public string Email { get; private set; } = null!;
-        public string? AvatarUrl { get; private set; }
         public string? Bio { get; private set; }
 
         private User() { }
@@ -29,10 +28,9 @@ namespace Platform.Identity.API.Domain
             Email = email;
         }
 
-        public void UpdateProfile(string? bio, string? avatarUrl)
+        public void UpdateProfile(string? bio)
         {
             Bio = bio;
-            AvatarUrl = avatarUrl;
         }
 
         public static User Load(
@@ -40,8 +38,7 @@ namespace Platform.Identity.API.Domain
             Guid identityId,
             string userName,
             string email,
-            string? bio = null,
-            string? avatarUrl = null)
+            string? bio = null)
         {
             return new User
             {
@@ -49,8 +46,7 @@ namespace Platform.Identity.API.Domain
                 IdentityId = identityId,
                 UserName = userName,
                 Email = email,
-                Bio = bio,
-                AvatarUrl = avatarUrl
+                Bio = bio
             };
         }
     }

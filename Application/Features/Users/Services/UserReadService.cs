@@ -30,7 +30,7 @@ public sealed class UserReadService : IUserReadService
             .GetRepository<UserModel>()
             .FindAsync(x => x.IdentityId == identityId, true, cancellationToken);
 
-        return userModel?.ToDomain().ToCurrentUserResponse();
+        return userModel?.ToCurrentUserResponse();
     }
 
     public async Task<UserEmailProfile?> GetUserEmailProfileAsync(Guid userId, CancellationToken cancellationToken)

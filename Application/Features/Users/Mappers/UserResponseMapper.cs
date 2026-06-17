@@ -13,7 +13,8 @@ public static class UserResponseMapper
             Id = user.Id,
             IdentityId = user.IdentityId,
             UserName = user.UserName,
-            Email = user.Email
+            Email = user.Email,
+            CreatedAt = user.CreatedAt
         };
     }
 
@@ -24,7 +25,8 @@ public static class UserResponseMapper
             Id = user.Id,
             IdentityId = user.IdentityId,
             UserName = user.UserName,
-            Email = user.Email
+            Email = user.Email,
+            CreatedAt = user.CreatedAt
         };
     }
 }

@@ -1,5 +1,4 @@
 using Platform.Identity.API.Domain;
-using Platform.Identity.API.Domain.Enums;
 using Platform.Identity.API.Infrastructure.Persistence.Models;
 
 namespace Platform.Identity.API.Application.Features.Users.Mappers;
@@ -13,8 +12,7 @@ public static class UserPersistenceMapper
             model.IdentityId,
             model.UserName,
             model.Email,
-            model.Bio,
-            model.Medias.FirstOrDefault(x => x.Type == UserMediaType.Avatar)?.Url);
+            model.Bio);
     }
 
     public static UserModel ToPersistence(this User domain)
@@ -28,13 +26,13 @@ public static class UserPersistenceMapper
         };
     }
 
-    public static void UpdateIdentity(this UserModel model, User domain)
+    public static void ApplyIdentityState(this UserModel model, User domain)
     {
         model.UserName = domain.UserName;
         model.Email = domain.Email;
     }
 
-    public static void UpdateProfile(this UserModel model, User domain)
+    public static void ApplyProfileState(this UserModel model, User domain)
     {
         model.Bio = domain.Bio;
     }
