@@ -41,6 +41,8 @@ public sealed class KeycloakUserRegisteredKafkaFlowTests
             UserId = identityId,
             UserName = "hung",
             Email = "hung@example.com",
+            FirstName = "Khanh",
+            LastName = "Hung",
             OccurredAt = DateTime.UtcNow
         };
 
@@ -57,6 +59,8 @@ public sealed class KeycloakUserRegisteredKafkaFlowTests
             var dbContext = scope.ServiceProvider.GetRequiredService<IdentityDbContext>();
             var user = await dbContext.Users.SingleAsync();
             Assert.Equal(identityId, user.IdentityId);
+            Assert.Equal("Khanh", user.FirstName);
+            Assert.Equal("Hung", user.LastName);
 
             var inbox = await dbContext.InboxMessages.SingleAsync();
             Assert.Equal(message.MessageId, inbox.MessageId);
@@ -74,6 +78,8 @@ public sealed class KeycloakUserRegisteredKafkaFlowTests
         var payload = Assert.IsType<IdentityUserSynced>(published.Message);
         Assert.Equal(identityId, payload.UserId);
         Assert.Equal("hung@example.com", payload.Email);
+        Assert.Equal("Khanh", payload.FirstName);
+        Assert.Equal("Hung", payload.LastName);
     }
 
     [Fact]

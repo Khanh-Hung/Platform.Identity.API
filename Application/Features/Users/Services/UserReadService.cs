@@ -47,7 +47,9 @@ public sealed class UserReadService : IUserReadService
             Id = userModel.Id,
             IdentityId = userModel.IdentityId,
             UserName = userModel.UserName,
-            Email = userModel.Email
+            Email = userModel.Email,
+            FirstName = userModel.FirstName,
+            LastName = userModel.LastName
         };
     }
 }

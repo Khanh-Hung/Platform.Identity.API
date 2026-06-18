@@ -161,7 +161,9 @@ public sealed class KeycloakUserRegisteredConsumerService
                     message.UserName,
                     message.Email,
                     message.OccurredAt,
-                    ConsumerOptions.GroupId),
+                    ConsumerOptions.GroupId,
+                    message.FirstName,
+                    message.LastName),
                 cancellationToken);
 
             return result.IsSuccess

@@ -11,7 +11,12 @@ public sealed class UserReadServiceTests
     public async Task GetCurrentUserAsync_WhenUserExists_ReturnsMappedResponse()
     {
         var identityId = Guid.NewGuid();
-        var repository = new FakeRepository<UserModel>(IdentityFixtures.CreateUserModel(identityId: identityId, userName: "hung", email: "hung@example.com"));
+        var repository = new FakeRepository<UserModel>(IdentityFixtures.CreateUserModel(
+            identityId: identityId,
+            userName: "hung",
+            email: "hung@example.com",
+            firstName: "Khanh",
+            lastName: "Hung"));
         var unitOfWork = new FakeUnitOfWork();
         unitOfWork.RegisterRepository(repository);
         var service = new UserReadService(unitOfWork);
@@ -21,6 +26,8 @@ public sealed class UserReadServiceTests
         Assert.NotNull(result);
         Assert.Equal("hung", result.UserName);
         Assert.Equal("hung@example.com", result.Email);
+        Assert.Equal("Khanh", result.FirstName);
+        Assert.Equal("Hung", result.LastName);
     }
 
     [Fact]

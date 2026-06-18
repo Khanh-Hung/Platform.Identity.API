@@ -19,6 +19,8 @@ namespace Platform.Identity.API.Infrastructure.Persistence.Models
         public Guid IdentityId { get; set; } 
         public string UserName { get; set; } = null!;
         public string Email { get; set; } = null!;
+        public string? FirstName { get; set; }
+        public string? LastName { get; set; }
         public string? Bio { get; set; }
         public List<UserMediaModel> Medias { get; set; } = [];
     }

@@ -9,6 +9,8 @@ public sealed class ProcessKeycloakUserRegisteredMessageCommand : ICommand, IHas
     public Guid IdentityId { get; }
     public string UserName { get; }
     public string Email { get; }
+    public string? FirstName { get; }
+    public string? LastName { get; }
     public DateTime OccurredAt { get; }
     public string ConsumerGroup { get; }
     public List<INotification> PreCommitEvents { get; } = [];
@@ -19,12 +21,16 @@ public sealed class ProcessKeycloakUserRegisteredMessageCommand : ICommand, IHas
         string userName,
         string email,
         DateTime occurredAt,
-        string consumerGroup)
+        string consumerGroup,
+        string? firstName = null,
+        string? lastName = null)
     {
         MessageId = messageId;
         IdentityId = identityId;
         UserName = userName;
         Email = email;
+        FirstName = firstName;
+        LastName = lastName;
         OccurredAt = occurredAt;
         ConsumerGroup = consumerGroup;
     }

@@ -14,6 +14,8 @@ public static class CurrentUserResponseMapper
             IdentityId = user.IdentityId,
             UserName = user.UserName,
             Email = user.Email,
+            FirstName = user.FirstName,
+            LastName = user.LastName,
             CreatedAt = user.CreatedAt
         };
     }
@@ -26,6 +28,8 @@ public static class CurrentUserResponseMapper
             IdentityId = user.IdentityId,
             UserName = user.UserName,
             Email = user.Email,
+            FirstName = user.FirstName,
+            LastName = user.LastName,
             CreatedAt = user.CreatedAt
         };
     }

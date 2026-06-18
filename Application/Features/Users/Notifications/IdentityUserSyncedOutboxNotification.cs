@@ -13,7 +13,7 @@ public sealed class IdentityUserSyncedOutboxNotification : INotification
         Message = message;
     }
 
-    public static IdentityUserSyncedOutboxNotification Create(Guid userId, string userName, string email)
+    public static IdentityUserSyncedOutboxNotification Create(Guid userId, string userName, string email, string? firstName = null, string? lastName = null)
     {
         return new IdentityUserSyncedOutboxNotification(new IdentityUserSynced
         {
@@ -21,6 +21,8 @@ public sealed class IdentityUserSyncedOutboxNotification : INotification
             UserId = userId,
             UserName = userName,
             Email = email,
+            FirstName = firstName,
+            LastName = lastName,
             OccurredAt = Clock.Now
         });
     }

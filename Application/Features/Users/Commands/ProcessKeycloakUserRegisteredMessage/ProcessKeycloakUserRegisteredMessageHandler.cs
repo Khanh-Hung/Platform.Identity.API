@@ -34,16 +34,19 @@ public sealed class ProcessKeycloakUserRegisteredMessageHandler : ICommandHandle
         var shouldPublishUserSyncedEvent = false;
         if (userModel is null)
         {
-            user = User.Create(command.IdentityId, command.UserName, command.Email);
+            user = User.Create(command.IdentityId, command.UserName, command.Email, command.FirstName, command.LastName);
             await repository.AddAsync(user.ToPersistence(), cancellationToken);
             shouldPublishUserSyncedEvent = true;
         }
         else
         {
             user = userModel.ToDomain();
-            if (user.UserName != command.UserName || user.Email != command.Email)
+            if (user.UserName != command.UserName
+                || user.Email != command.Email
+                || user.FirstName != NormalizeName(command.FirstName)
+                || user.LastName != NormalizeName(command.LastName))
             {
-                user.SyncIdentity(command.UserName, command.Email);
+                user.SyncIdentity(command.UserName, command.Email, command.FirstName, command.LastName);
                 userModel.ApplyIdentityState(user);
                 repository.Update(userModel);
                 shouldPublishUserSyncedEvent = true;
@@ -59,9 +62,12 @@ public sealed class ProcessKeycloakUserRegisteredMessageHandler : ICommandHandle
         if (shouldPublishUserSyncedEvent)
         {
             command.PreCommitEvents.Add(
-                IdentityUserSyncedOutboxNotification.Create(user.IdentityId, user.UserName, user.Email));
+                IdentityUserSyncedOutboxNotification.Create(user.IdentityId, user.UserName, user.Email, user.FirstName, user.LastName));
         }
 
         return Result<Unit>.Success(Unit.Value);
     }
+
+    private static string? NormalizeName(string? value)
+        => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 }

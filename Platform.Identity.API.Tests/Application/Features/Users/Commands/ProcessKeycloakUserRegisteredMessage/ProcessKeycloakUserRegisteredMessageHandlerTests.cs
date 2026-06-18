@@ -62,7 +62,9 @@ public sealed class ProcessKeycloakUserRegisteredMessageHandlerTests
             "hung",
             "hung@example.com",
             DateTime.UtcNow,
-            "identity-api-keycloak-user-registered");
+            "identity-api-keycloak-user-registered",
+            "Khanh",
+            "Hung");
         var handler = new ProcessKeycloakUserRegisteredMessageHandler(unitOfWork, inboxStore);
 
         var result = await handler.Handle(command, CancellationToken.None);
@@ -71,6 +73,8 @@ public sealed class ProcessKeycloakUserRegisteredMessageHandlerTests
         Assert.Equal(1, userRepository.AddCallCount);
         var createdUser = Assert.Single(userRepository.Entities);
         Assert.Equal(identityId, createdUser.IdentityId);
+        Assert.Equal("Khanh", createdUser.FirstName);
+        Assert.Equal("Hung", createdUser.LastName);
 
         var inbox = Assert.Single(inboxRepository.Entities);
         Assert.Equal(command.MessageId, inbox.MessageId);
@@ -80,13 +84,20 @@ public sealed class ProcessKeycloakUserRegisteredMessageHandlerTests
         var notification = Assert.IsType<IdentityUserSyncedOutboxNotification>(Assert.Single(command.PreCommitEvents));
         Assert.Equal(identityId, notification.Message.UserId);
         Assert.Equal("hung", notification.Message.UserName);
+        Assert.Equal("Khanh", notification.Message.FirstName);
+        Assert.Equal("Hung", notification.Message.LastName);
     }
 
     [Fact]
     public async Task Handle_WhenIdentityDataChanged_UpdatesUserAndQueuesOutboxEvent()
     {
         var identityId = Guid.NewGuid();
-        var existingUser = IdentityFixtures.CreateUserModel(identityId: identityId, userName: "old-name", email: "old@example.com");
+        var existingUser = IdentityFixtures.CreateUserModel(
+            identityId: identityId,
+            userName: "old-name",
+            email: "old@example.com",
+            firstName: "Old",
+            lastName: "Name");
         var unitOfWork = new FakeUnitOfWork();
         var userRepository = new FakeRepository<UserModel>(existingUser);
         var inboxRepository = new FakeRepository<InboxMessageModel>();
@@ -99,7 +110,9 @@ public sealed class ProcessKeycloakUserRegisteredMessageHandlerTests
             "new-name",
             "new@example.com",
             DateTime.UtcNow,
-            "identity-api-keycloak-user-registered");
+            "identity-api-keycloak-user-registered",
+            "New",
+            "Person");
         var handler = new ProcessKeycloakUserRegisteredMessageHandler(unitOfWork, inboxStore);
 
         var result = await handler.Handle(command, CancellationToken.None);
@@ -109,6 +122,8 @@ public sealed class ProcessKeycloakUserRegisteredMessageHandlerTests
         Assert.Equal(1, userRepository.UpdateCallCount);
         Assert.Equal("new-name", existingUser.UserName);
         Assert.Equal("new@example.com", existingUser.Email);
+        Assert.Equal("New", existingUser.FirstName);
+        Assert.Equal("Person", existingUser.LastName);
         Assert.Single(command.PreCommitEvents);
     }
 }

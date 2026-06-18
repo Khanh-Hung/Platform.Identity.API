@@ -178,13 +178,21 @@ internal sealed class FakeSender : ISender
 
 internal static class IdentityFixtures
 {
-    public static UserModel CreateUserModel(Guid? id = null, Guid? identityId = null, string userName = "hung", string email = "hung@example.com")
+    public static UserModel CreateUserModel(
+        Guid? id = null,
+        Guid? identityId = null,
+        string userName = "hung",
+        string email = "hung@example.com",
+        string? firstName = null,
+        string? lastName = null)
     {
         return new UserModel(id ?? Guid.NewGuid())
         {
             IdentityId = identityId ?? Guid.NewGuid(),
             UserName = userName,
-            Email = email
+            Email = email,
+            FirstName = firstName,
+            LastName = lastName
         };
     }
 }

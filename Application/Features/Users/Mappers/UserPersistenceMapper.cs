@@ -12,6 +12,8 @@ public static class UserPersistenceMapper
             model.IdentityId,
             model.UserName,
             model.Email,
+            model.FirstName,
+            model.LastName,
             model.Bio);
     }
 
@@ -22,6 +24,8 @@ public static class UserPersistenceMapper
             IdentityId = domain.IdentityId,
             UserName = domain.UserName,
             Email = domain.Email,
+            FirstName = domain.FirstName,
+            LastName = domain.LastName,
             Bio = domain.Bio
         };
     }
@@ -30,6 +34,8 @@ public static class UserPersistenceMapper
     {
         model.UserName = domain.UserName;
         model.Email = domain.Email;
+        model.FirstName = domain.FirstName;
+        model.LastName = domain.LastName;
     }
 
     public static void ApplyProfileState(this UserModel model, User domain)
