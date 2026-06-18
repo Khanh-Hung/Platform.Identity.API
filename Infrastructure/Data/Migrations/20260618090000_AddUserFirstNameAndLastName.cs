@@ -1,9 +1,12 @@
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
 namespace Platform.Identity.API.Infrastructure.Data.Migrations
 {
+    [DbContext(typeof(IdentityDbContext))]
+    [Migration("20260618090000_AddUserFirstNameAndLastName")]
     /// <inheritdoc />
     public partial class AddUserFirstNameAndLastName : Migration
     {
