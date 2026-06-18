@@ -1,4 +1,5 @@
 using FluentValidation;
+using Platform.BuildingBlocks.DateTimes;
 
 namespace Platform.Identity.API.Application.Features.UserProfiles.Commands.UpsertCurrentUserProfile;
 
@@ -28,7 +29,7 @@ public sealed class UpsertCurrentUserProfileValidator : AbstractValidator<Upsert
                 .MaximumLength(30);
 
             RuleFor(x => x.Request.DateOfBirth)
-                .LessThanOrEqualTo(DateOnly.FromDateTime(DateTime.UtcNow))
+                .LessThanOrEqualTo(DateOnly.FromDateTime(Clock.Now))
                 .When(x => x.Request.DateOfBirth.HasValue)
                 .WithMessage("Date of birth cannot be in the future.");
         });
