@@ -21,7 +21,7 @@ namespace Platform.Identity.API.Infrastructure.Persistence.Models
         public string Email { get; set; } = null!;
         public string? FirstName { get; set; }
         public string? LastName { get; set; }
-        public string? Bio { get; set; }
+        public UserProfileModel? Profile { get; set; }
         public List<UserMediaModel> Medias { get; set; } = [];
     }
 }

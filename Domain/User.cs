@@ -9,7 +9,6 @@ namespace Platform.Identity.API.Domain
         public string Email { get; private set; } = null!;
         public string? FirstName { get; private set; }
         public string? LastName { get; private set; }
-        public string? Bio { get; private set; }
 
         private User() { }
 
@@ -39,19 +38,13 @@ namespace Platform.Identity.API.Domain
             LastName = NormalizeName(lastName);
         }
 
-        public void UpdateProfile(string? bio)
-        {
-            Bio = bio;
-        }
-
         public static User Load(
             Guid id,
             Guid identityId,
             string userName,
             string email,
             string? firstName = null,
-            string? lastName = null,
-            string? bio = null)
+            string? lastName = null)
         {
             return new User
             {
@@ -60,8 +53,7 @@ namespace Platform.Identity.API.Domain
                 UserName = userName,
                 Email = email,
                 FirstName = NormalizeName(firstName),
-                LastName = NormalizeName(lastName),
-                Bio = bio
+                LastName = NormalizeName(lastName)
             };
         }
 

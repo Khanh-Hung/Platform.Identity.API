@@ -13,8 +13,7 @@ public static class UserPersistenceMapper
             model.UserName,
             model.Email,
             model.FirstName,
-            model.LastName,
-            model.Bio);
+            model.LastName);
     }
 
     public static UserModel ToPersistence(this User domain)
@@ -25,8 +24,7 @@ public static class UserPersistenceMapper
             UserName = domain.UserName,
             Email = domain.Email,
             FirstName = domain.FirstName,
-            LastName = domain.LastName,
-            Bio = domain.Bio
+            LastName = domain.LastName
         };
     }
 
@@ -38,8 +36,4 @@ public static class UserPersistenceMapper
         model.LastName = domain.LastName;
     }
 
-    public static void ApplyProfileState(this UserModel model, User domain)
-    {
-        model.Bio = domain.Bio;
-    }
 }
