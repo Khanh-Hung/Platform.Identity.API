@@ -15,6 +15,7 @@ namespace Platform.Identity.API.Infrastructure.Data
         public DbSet<UserMediaModel> UserMedias { get; set; }
         public DbSet<InboxMessageModel> InboxMessages { get; set; }
         public DbSet<KeycloakUserRegisteredRetryMessageModel> KeycloakUserRegisteredRetryMessages { get; set; }
+        public DbSet<StoreCreatedRetryMessageModel> StoreCreatedRetryMessages { get; set; }
         public DbSet<OutboxMessageModel> OutboxMessages { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -94,6 +95,11 @@ namespace Platform.Identity.API.Infrastructure.Data
             modelBuilder.Entity<KeycloakUserRegisteredRetryMessageModel>()
                 .HasIndex(x => x.NextAttemptAt);
             modelBuilder.Entity<KeycloakUserRegisteredRetryMessageModel>()
+                .HasIndex(x => new { x.MessageId, x.ConsumerGroup })
+                .IsUnique();
+            modelBuilder.Entity<StoreCreatedRetryMessageModel>()
+                .HasIndex(x => x.NextAttemptAt);
+            modelBuilder.Entity<StoreCreatedRetryMessageModel>()
                 .HasIndex(x => new { x.MessageId, x.ConsumerGroup })
                 .IsUnique();
             modelBuilder.Entity<OutboxMessageModel>().HasIndex(x => x.ProcessedAt);

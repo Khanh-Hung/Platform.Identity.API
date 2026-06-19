@@ -59,8 +59,21 @@ public static class DependencyInjection
             .Validate(options => options.CleanupBatchSize is > 0, ConfigurationValidationMessages.OutboxCleanupBatchSizeInvalid)
             .Validate(options => options.MaxRetryDelaySeconds >= options.BaseRetryDelaySeconds, "Messaging:Outbox:MaxRetryDelaySeconds must be greater than or equal to BaseRetryDelaySeconds.")
             .ValidateOnStart();
+        services.AddOptions<StoreCreatedConsumerOptions>()
+            .Bind(configuration.GetSection(ConfigurationSections.StoreCreatedMessaging))
+            .Validate(options => !string.IsNullOrWhiteSpace(options.Topic), ConfigurationValidationMessages.StoreCreatedTopicRequired)
+            .Validate(options => !string.IsNullOrWhiteSpace(options.DeadLetterTopic), ConfigurationValidationMessages.StoreCreatedDeadLetterTopicRequired)
+            .Validate(options => !string.IsNullOrWhiteSpace(options.GroupId), ConfigurationValidationMessages.StoreCreatedGroupIdRequired)
+            .Validate(options => options.MaxRetryCount is > 0, ConfigurationValidationMessages.StoreCreatedMaxRetryCountInvalid)
+            .Validate(options => options.BaseRetryDelaySeconds is > 0, ConfigurationValidationMessages.StoreCreatedBaseRetryDelayInvalid)
+            .Validate(options => options.MaxRetryDelaySeconds is > 0, ConfigurationValidationMessages.StoreCreatedMaxRetryDelayInvalid)
+            .Validate(
+                options => options.MaxRetryDelaySeconds >= options.BaseRetryDelaySeconds,
+                ConfigurationValidationMessages.StoreCreatedRetryDelayRangeInvalid)
+            .ValidateOnStart();
         services.AddScoped<IOutboxWriter, OutboxWriter>();
         services.AddHostedService<KeycloakUserRegisteredConsumerService>();
+        services.AddHostedService<StoreCreatedConsumerService>();
         services.AddHostedService<OutboxDispatcher>();
         services.AddHostedService<OutboxCleanupService>();
         services.Configure<KeycloakAdminOptions>(configuration.GetSection(KeycloakAdminOptions.SectionName));

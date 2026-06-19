@@ -1,22 +1,19 @@
 using Microsoft.Extensions.Options;
 using Platform.Identity.API.Application.Abstractions.Users;
 using Platform.Identity.API.Infrastructure.Keycloak.Constants;
+using System;
+using System.Collections.Generic;
+using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace Platform.Identity.API.Infrastructure.Keycloak;
 
 /// <summary>
 /// Client mỏng để gọi Keycloak Admin API.
-///
-/// Vai trò của class này:
-/// 1. Lấy access token bằng client credentials của một confidential client
-/// 2. Đọc thông tin role từ Keycloak theo tên role
-/// 3. Gán role đó cho user trong realm
-///
-/// Tức là API của mình không tự "ghi role" vào database local,
-/// mà nhờ Keycloak làm nguồn dữ liệu quyền chính (source of truth).
 /// </summary>
 public sealed class KeycloakAdminClient : IKeycloakAdminClient
 {
@@ -31,20 +28,11 @@ public sealed class KeycloakAdminClient : IKeycloakAdminClient
 
     /// <summary>
     /// Gán một realm role cho user trên Keycloak.
-    ///
-    /// Keycloak không cho gán chỉ bằng tên role.
-    /// Ta phải:
-    /// - gọi API lấy role representation theo tên
-    /// - lấy ra id + name của role
-    /// - POST lại role representation đó vào endpoint role-mappings của user
     /// </summary>
     public async Task AssignRealmRoleAsync(Guid userId, string roleName, CancellationToken cancellationToken)
     {
-        // Bước 1: lấy admin token để được phép gọi Keycloak Admin API.
         var accessToken = await GetAccessTokenAsync(cancellationToken);
 
-        // Bước 2: tải thông tin đầy đủ của role theo role name.
-        // Kết quả trả về có cả id và name, đây là payload mà endpoint assign role cần.
         using var request = new HttpRequestMessage(HttpMethod.Get, $"/admin/realms/{_options.Realm}/roles/{Uri.EscapeDataString(roleName)}");
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
 
@@ -58,13 +46,11 @@ public sealed class KeycloakAdminClient : IKeycloakAdminClient
         using var roleDocument = JsonDocument.Parse(await roleResponse.Content.ReadAsStringAsync(cancellationToken));
         var roleRepresentation = new[]
         {
-            // Keycloak yêu cầu body là mảng role representation.
             new KeycloakRoleRepresentation(
                 roleDocument.RootElement.GetProperty(KeycloakAdminConstants.RoleIdPropertyName).GetString() ?? string.Empty,
                 roleDocument.RootElement.GetProperty(KeycloakAdminConstants.RoleNamePropertyName).GetString() ?? roleName)
         };
 
-        // Bước 3: gán role đã lấy ở trên cho user.
         using var assignRequest = new HttpRequestMessage(HttpMethod.Post, $"/admin/realms/{_options.Realm}/users/{userId}/role-mappings/realm")
         {
             Content = JsonContent.Create(roleRepresentation)
@@ -80,10 +66,53 @@ public sealed class KeycloakAdminClient : IKeycloakAdminClient
     }
 
     /// <summary>
+    /// Gán một attribute tùy chỉnh cho user trên Keycloak mà không làm mất các attribute khác.
+    /// </summary>
+    public async Task SetUserAttributeAsync(Guid userId, string attributeName, string value, CancellationToken cancellationToken)
+    {
+        var accessToken = await GetAccessTokenAsync(cancellationToken);
+
+        using var getRequest = new HttpRequestMessage(HttpMethod.Get, $"/admin/realms/{_options.Realm}/users/{userId}");
+        getRequest.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
+
+        using var getResponse = await _httpClient.SendAsync(getRequest, cancellationToken);
+        if (!getResponse.IsSuccessStatusCode)
+        {
+            var error = await getResponse.Content.ReadAsStringAsync(cancellationToken);
+            throw new InvalidOperationException($"Failed to load user profile '{userId}' from Keycloak. Status: {(int)getResponse.StatusCode}. Response: {error}");
+        }
+
+        var jsonString = await getResponse.Content.ReadAsStringAsync(cancellationToken);
+        var userNode = System.Text.Json.Nodes.JsonNode.Parse(jsonString);
+        if (userNode is null)
+            throw new InvalidOperationException($"Failed to parse Keycloak user profile JSON for user '{userId}'.");
+
+        var attributesNode = userNode["attributes"];
+        if (attributesNode is null)
+        {
+            userNode["attributes"] = new System.Text.Json.Nodes.JsonObject();
+            attributesNode = userNode["attributes"];
+        }
+
+        var arrayNode = new System.Text.Json.Nodes.JsonArray(System.Text.Json.Nodes.JsonValue.Create(value));
+        attributesNode![attributeName] = arrayNode;
+
+        using var putRequest = new HttpRequestMessage(HttpMethod.Put, $"/admin/realms/{_options.Realm}/users/{userId}")
+        {
+            Content = new StringContent(userNode.ToJsonString(), System.Text.Encoding.UTF8, "application/json")
+        };
+        putRequest.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
+
+        using var putResponse = await _httpClient.SendAsync(putRequest, cancellationToken);
+        if (!putResponse.IsSuccessStatusCode)
+        {
+            var error = await putResponse.Content.ReadAsStringAsync(cancellationToken);
+            throw new InvalidOperationException($"Failed to update user profile '{userId}' on Keycloak. Status: {(int)putResponse.StatusCode}. Response: {error}");
+        }
+    }
+
+    /// <summary>
     /// Lấy access token cho confidential client của service này.
-    ///
-    /// Token này không đại diện cho end-user, mà đại diện cho service account
-    /// của client đã được cấp quyền gọi Keycloak Admin API.
     /// </summary>
     private async Task<string> GetAccessTokenAsync(CancellationToken cancellationToken)
     {
@@ -109,6 +138,5 @@ public sealed class KeycloakAdminClient : IKeycloakAdminClient
             ?? throw new InvalidOperationException("Keycloak admin access token was not returned.");
     }
 
-    // DTO tối thiểu đủ để Keycloak hiểu role nào đang được gán cho user.
     private sealed record KeycloakRoleRepresentation(string Id, string Name);
 }
