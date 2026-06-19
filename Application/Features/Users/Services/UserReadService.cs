@@ -19,7 +19,7 @@ public sealed class UserReadService : IUserReadService
     {
         var userModel = await _unitOfWork
             .GetRepository<UserModel>()
-            .FindAsync(x => x.Id == userId, true, cancellationToken);
+            .FindAsync(x => x.Id == userId || x.IdentityId == userId, true, cancellationToken);
 
         return userModel?.ToResponse();
     }
