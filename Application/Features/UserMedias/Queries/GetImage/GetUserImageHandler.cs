@@ -37,6 +37,13 @@ public sealed class GetUserImageHandler : IQueryHandler<GetUserImageQuery, UserM
         if (userModel is null)
             return Result<UserMediaResponse>.Failure(StatusCodes.Status404NotFound, "User profile not found.");
 
+        Console.WriteLine($"[DEBUG] GetUserImageQuery type: {query.Type}");
+        Console.WriteLine($"[DEBUG] userModel.Medias count: {userModel.Medias.Count}");
+        foreach (var m in userModel.Medias)
+        {
+            Console.WriteLine($"[DEBUG] - Media Id: {m.Id}, Type: {m.Type} ({(int)m.Type}), Url: {m.Url}, IsSoftDeleted: {m.IsSoftDeleted}");
+        }
+
         var mediaType = Enum.Parse<UserMediaType>(query.Type, true);
         var media = userModel.Medias.FirstOrDefault(x => x.Type == mediaType);
 

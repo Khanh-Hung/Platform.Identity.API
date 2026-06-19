@@ -51,18 +51,25 @@ public sealed class SetUserImageHandler : ICommandHandler<SetUserImageCommand, U
             command.Request.AltText,
             command.Request.Url);
 
+        Console.WriteLine($"[DEBUG] SetUserImageCommand type: {command.Type}");
+        Console.WriteLine($"[DEBUG] command.Request.Url: {command.Request.Url}");
+        Console.WriteLine($"[DEBUG] existingMedia is null: {existingMedia is null}");
+
         if (existingMedia is null)
         {
             await mediaRepository.AddAsync(media.ToPersistence(), cancellationToken);
+            Console.WriteLine("[DEBUG] Added new media persistence to repository.");
         }
         else
         {
             existingMedia.ApplyDomainState(media);
             mediaRepository.Update(existingMedia);
             media = existingMedia.ToDomain();
+            Console.WriteLine("[DEBUG] Updated existing media persistence.");
         }
 
-        await _unitOfWork.SaveChangesAsync(cancellationToken);
+        var affectedRows = await _unitOfWork.SaveChangesAsync(cancellationToken);
+        Console.WriteLine($"[DEBUG] SaveChangesAsync affected rows: {affectedRows}");
         return Result<UserMediaResponse>.Success(media.ToResponse());
     }
 }
