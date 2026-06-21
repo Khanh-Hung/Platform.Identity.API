@@ -16,7 +16,12 @@ public static class UserMediaPersistenceMapper
             model.ContentType,
             model.Size,
             model.AltText,
-            model.Url);
+            model.Url,
+            model.OriginalBlobName,
+            model.OriginalUrl,
+            model.CropZoom,
+            model.CropX,
+            model.CropY);
 
     public static UserMediaModel ToPersistence(this UserMedia media)
     {
@@ -31,7 +36,12 @@ public static class UserMediaPersistenceMapper
             ContentType = media.ContentType,
             Size = media.Size,
             AltText = media.AltText,
-            Url = media.Url
+            Url = media.Url,
+            OriginalBlobName = media.OriginalBlobName,
+            OriginalUrl = media.OriginalUrl,
+            CropZoom = media.CropZoom,
+            CropX = media.CropX,
+            CropY = media.CropY
         };
     }
 
@@ -45,5 +55,10 @@ public static class UserMediaPersistenceMapper
         model.Size = media.Size;
         model.AltText = media.AltText;
         model.Url = media.Url;
+        model.OriginalBlobName = media.OriginalBlobName;
+        model.OriginalUrl = media.OriginalUrl;
+        model.CropZoom = media.CropZoom;
+        model.CropX = media.CropX;
+        model.CropY = media.CropY;
     }
 }

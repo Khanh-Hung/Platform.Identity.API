@@ -17,5 +17,10 @@ namespace Platform.Identity.API.Infrastructure.Persistence.Models
         public long Size { get; set; }
         public string AltText { get; set; } = null!;
         public string? Url { get; set; }
+        public string? OriginalBlobName { get; set; }
+        public string? OriginalUrl { get; set; }
+        public double? CropZoom { get; set; }
+        public double? CropX { get; set; }
+        public double? CropY { get; set; }
     }
 }

@@ -14,6 +14,11 @@ namespace Platform.Identity.API.Domain
         public long Size { get; private set; }
         public string AltText { get; private set; } = null!;
         public string? Url { get; private set; }
+        public string? OriginalBlobName { get; private set; }
+        public string? OriginalUrl { get; private set; }
+        public double? CropZoom { get; private set; }
+        public double? CropX { get; private set; }
+        public double? CropY { get; private set; }
 
         private UserMedia()
         {
@@ -28,11 +33,16 @@ namespace Platform.Identity.API.Domain
             string contentType,
             long size,
             string altText,
-            string? url = null)
+            string? url = null,
+            string? originalBlobName = null,
+            string? originalUrl = null,
+            double? cropZoom = null,
+            double? cropX = null,
+            double? cropY = null)
         {
             UserId = userId;
             Type = type;
-            UpdateMetadata(blobName, containerName, fileName, contentType, size, altText, url);
+            UpdateMetadata(blobName, containerName, fileName, contentType, size, altText, url, originalBlobName, originalUrl, cropZoom, cropX, cropY);
         }
 
         public static UserMedia Load(
@@ -45,9 +55,14 @@ namespace Platform.Identity.API.Domain
             string contentType,
             long size,
             string altText,
-            string? url)
+            string? url,
+            string? originalBlobName,
+            string? originalUrl,
+            double? cropZoom,
+            double? cropX,
+            double? cropY)
         {
-            return new UserMedia(userId, type, blobName, containerName, fileName, contentType, size, altText, url)
+            return new UserMedia(userId, type, blobName, containerName, fileName, contentType, size, altText, url, originalBlobName, originalUrl, cropZoom, cropX, cropY)
             {
                 Id = id
             };
@@ -60,7 +75,12 @@ namespace Platform.Identity.API.Domain
             string contentType,
             long size,
             string altText,
-            string? url = null)
+            string? url = null,
+            string? originalBlobName = null,
+            string? originalUrl = null,
+            double? cropZoom = null,
+            double? cropX = null,
+            double? cropY = null)
         {
             BlobName = blobName.Trim();
             ContainerName = containerName.Trim();
@@ -69,6 +89,11 @@ namespace Platform.Identity.API.Domain
             Size = size;
             AltText = altText.Trim();
             Url = string.IsNullOrWhiteSpace(url) ? null : url.Trim();
+            OriginalBlobName = string.IsNullOrWhiteSpace(originalBlobName) ? null : originalBlobName.Trim();
+            OriginalUrl = string.IsNullOrWhiteSpace(originalUrl) ? null : originalUrl.Trim();
+            CropZoom = cropZoom;
+            CropX = cropX;
+            CropY = cropY;
         }
     }
 }

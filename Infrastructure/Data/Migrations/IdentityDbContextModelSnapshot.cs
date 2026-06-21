@@ -278,6 +278,15 @@ namespace Platform.Identity.API.Infrastructure.Data.Migrations
                     b.Property<string>("CreatedBy")
                         .HasColumnType("text");
 
+                    b.Property<double?>("CropX")
+                        .HasColumnType("double precision");
+
+                    b.Property<double?>("CropY")
+                        .HasColumnType("double precision");
+
+                    b.Property<double?>("CropZoom")
+                        .HasColumnType("double precision");
+
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -291,6 +300,14 @@ namespace Platform.Identity.API.Infrastructure.Data.Migrations
 
                     b.Property<bool>("IsSoftDeleted")
                         .HasColumnType("boolean");
+
+                    b.Property<string>("OriginalBlobName")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("OriginalUrl")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
 
                     b.Property<long>("Size")
                         .HasColumnType("bigint");

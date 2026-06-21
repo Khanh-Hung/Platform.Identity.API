@@ -49,7 +49,12 @@ public sealed class SetUserImageHandler : ICommandHandler<SetUserImageCommand, U
             command.Request.ContentType,
             command.Request.Size,
             command.Request.AltText,
-            command.Request.Url);
+            command.Request.Url,
+            command.Request.OriginalBlobName,
+            command.Request.OriginalUrl,
+            command.Request.CropZoom,
+            command.Request.CropX,
+            command.Request.CropY);
 
         if (existingMedia is null)
         {

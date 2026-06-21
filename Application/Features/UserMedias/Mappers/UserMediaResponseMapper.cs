@@ -16,7 +16,11 @@ public static class UserMediaResponseMapper
             ContentType = media.ContentType,
             Size = media.Size,
             AltText = media.AltText,
-            Url = media.Url
+            Url = media.Url,
+            OriginalUrl = media.OriginalUrl,
+            CropZoom = media.CropZoom,
+            CropX = media.CropX,
+            CropY = media.CropY
         };
     }
 
@@ -29,7 +33,11 @@ public static class UserMediaResponseMapper
             ContentType = media.ContentType,
             Size = media.Size,
             AltText = media.AltText,
-            Url = media.Url
+            Url = media.Url,
+            OriginalUrl = media.OriginalUrl,
+            CropZoom = media.CropZoom,
+            CropX = media.CropX,
+            CropY = media.CropY
         };
     }
 

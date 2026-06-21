@@ -8,4 +8,8 @@ public sealed class UserMediaResponse
     public long Size { get; init; }
     public string AltText { get; init; } = null!;
     public string? Url { get; init; }
+    public string? OriginalUrl { get; init; }
+    public double? CropZoom { get; init; }
+    public double? CropX { get; init; }
+    public double? CropY { get; init; }
 }
