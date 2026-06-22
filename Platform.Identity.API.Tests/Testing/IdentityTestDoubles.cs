@@ -137,6 +137,11 @@ internal sealed class FakeKeycloakAdminClient : IKeycloakAdminClient
         LastUserId = userId;
         return Task.CompletedTask;
     }
+
+    public Task<List<string>> GetUserRolesAsync(Guid userId, CancellationToken cancellationToken)
+    {
+        return Task.FromResult(new List<string>());
+    }
 }
 
 internal sealed class FakeSender : ISender

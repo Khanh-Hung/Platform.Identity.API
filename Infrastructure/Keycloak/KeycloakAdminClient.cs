@@ -112,6 +112,47 @@ public sealed class KeycloakAdminClient : IKeycloakAdminClient
     }
 
     /// <summary>
+    /// Lấy danh sách các realm role đã gán cho user trên Keycloak.
+    /// </summary>
+    public async Task<List<string>> GetUserRolesAsync(Guid userId, CancellationToken cancellationToken)
+    {
+        var accessToken = await GetAccessTokenAsync(cancellationToken);
+
+        using var request = new HttpRequestMessage(HttpMethod.Get, $"/admin/realms/{_options.Realm}/users/{userId}/role-mappings/realm");
+        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
+
+        using var response = await _httpClient.SendAsync(request, cancellationToken);
+        if (!response.IsSuccessStatusCode)
+        {
+            var error = await response.Content.ReadAsStringAsync(cancellationToken);
+            throw new InvalidOperationException($"Failed to load role mappings for user '{userId}' from Keycloak. Status: {(int)response.StatusCode}. Response: {error}");
+        }
+
+        var jsonString = await response.Content.ReadAsStringAsync(cancellationToken);
+        using var document = JsonDocument.Parse(jsonString);
+        
+        var roles = new List<string>();
+        foreach (var element in document.RootElement.EnumerateArray())
+        {
+            if (element.TryGetProperty(KeycloakAdminConstants.RoleNamePropertyName, out var nameProp))
+            {
+                var roleName = nameProp.GetString();
+                if (!string.IsNullOrWhiteSpace(roleName))
+                {
+                    if (roleName != "default-roles-platform" && 
+                        roleName != "offline_access" && 
+                        roleName != "uma_authorization")
+                    {
+                        roles.Add(roleName);
+                    }
+                }
+            }
+        }
+
+        return roles;
+    }
+
+    /// <summary>
     /// Lấy access token cho confidential client của service này.
     /// </summary>
     private async Task<string> GetAccessTokenAsync(CancellationToken cancellationToken)

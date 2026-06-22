@@ -2,6 +2,7 @@ using System.Linq.Expressions;
 using Platform.Application.Abstractions.Data;
 using Platform.Application.Messaging;
 using Platform.BuildingBlocks.Responses;
+using Platform.Identity.API.Application.Abstractions.Users;
 using Platform.Identity.API.Application.Features.Users.Mappers;
 using Platform.Identity.API.Application.Features.Users.Responses;
 using Platform.Identity.API.Infrastructure.Persistence.Models;
@@ -11,10 +12,12 @@ namespace Platform.Identity.API.Application.Features.Users.Queries.GetAll;
 public sealed class GetAllUsersHandler : IQueryHandler<GetAllUsersQuery, PagedResult<UserResponse>>
 {
     private readonly IUnitOfWork _unitOfWork;
+    private readonly IKeycloakAdminClient _keycloakAdminClient;
 
-    public GetAllUsersHandler(IUnitOfWork unitOfWork)
+    public GetAllUsersHandler(IUnitOfWork unitOfWork, IKeycloakAdminClient keycloakAdminClient)
     {
         _unitOfWork = unitOfWork;
+        _keycloakAdminClient = keycloakAdminClient;
     }
 
     public async Task<Result<PagedResult<UserResponse>>> Handle(GetAllUsersQuery query, CancellationToken cancellationToken)
@@ -40,9 +43,18 @@ public sealed class GetAllUsersHandler : IQueryHandler<GetAllUsersQuery, PagedRe
                 isDescending: true,
                 cancellationToken: cancellationToken);
 
+        var roleTasks = users.Items.Select(async user =>
+        {
+            var response = user.ToResponse();
+            response.Roles = await _keycloakAdminClient.GetUserRolesAsync(user.IdentityId, cancellationToken);
+            return response;
+        });
+
+        var items = await Task.WhenAll(roleTasks);
+
         var pagedResult = new PagedResult<UserResponse>
         {
-            Items = users.Items.Select(x => x.ToResponse()).ToList(),
+            Items = items.ToList(),
             Page = query.Page,
             PageSize = query.PageSize,
             TotalCount = users.TotalCount
