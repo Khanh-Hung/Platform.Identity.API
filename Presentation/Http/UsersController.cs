@@ -1,11 +1,13 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Platform.BuildingBlocks.Requests;
 using Platform.BuildingBlocks.Responses;
 using Platform.Identity.API.Application.Features.Users.Commands.AssignRealmRole;
 using Platform.Identity.API.Application.Features.Users.Commands.SyncUserSession;
 using Platform.Identity.API.Application.Features.Users.Queries.GetCurrentUser;
 using Platform.Identity.API.Application.Features.Users.Queries.GetUserById;
+using Platform.Identity.API.Application.Features.Users.Queries.GetAll;
 
 namespace Platform.Identity.API.Presentation.Http;
 
@@ -19,6 +21,23 @@ public sealed class UsersController : ControllerBase
     public UsersController(ISender sender)
     {
         _sender = sender;
+    }
+
+    /// <summary>
+    /// Gets all users with pagination and search.
+    /// </summary>
+    [HttpGet]
+    [Authorize(Roles = "admin")]
+    public async Task<IActionResult> GetAll([FromQuery] PagingRequest pageRequest, [FromQuery] string? search, CancellationToken cancellationToken)
+    {
+        var query = new GetAllUsersQuery
+        {
+            Page = pageRequest.Page,
+            PageSize = pageRequest.PageSize,
+            SearchTerm = search
+        };
+        var result = await _sender.Send(query, cancellationToken);
+        return result.ToActionResult();
     }
 
     /// <summary>
