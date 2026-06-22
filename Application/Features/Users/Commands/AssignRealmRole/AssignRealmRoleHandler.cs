@@ -17,6 +17,11 @@ public sealed class AssignRealmRoleHandler : ICommandHandler<AssignRealmRoleComm
     {
         var roleName = command.Request.RoleName.Trim();
 
+        if (roleName.Equals("admin", System.StringComparison.OrdinalIgnoreCase))
+        {
+            return Result<AssignRealmRoleResponse>.Failure(400, "Assigning the admin role is not allowed.");
+        }
+
         await _keycloakAdminClient.AssignRealmRoleAsync(command.Request.UserId, roleName, cancellationToken);
 
         return Result<AssignRealmRoleResponse>.Success(new AssignRealmRoleResponse

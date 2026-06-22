@@ -16,12 +16,33 @@ public sealed class AssignRealmRoleHandlerTests
         var result = await handler.Handle(new AssignRealmRoleCommand(new AssignRealmRoleRequest
         {
             UserId = userId,
-            RoleName = "  admin  "
+            RoleName = "  user  "
         }), CancellationToken.None);
 
         Assert.True(result.IsSuccess);
         Assert.Equal(userId, client.LastUserId);
-        Assert.Equal("admin", client.LastRoleName);
-        Assert.Equal("admin", result.Value.RoleName);
+        Assert.Equal("user", client.LastRoleName);
+        Assert.Equal("user", result.Value.RoleName);
+    }
+
+    [Theory]
+    [InlineData("admin")]
+    [InlineData("ADMIN")]
+    [InlineData("  admin  ")]
+    public async Task Handle_ReturnsFailure_WhenRoleIsAdmin(string adminRole)
+    {
+        var client = new FakeKeycloakAdminClient();
+        var handler = new AssignRealmRoleHandler(client);
+        var userId = Guid.NewGuid();
+
+        var result = await handler.Handle(new AssignRealmRoleCommand(new AssignRealmRoleRequest
+        {
+            UserId = userId,
+            RoleName = adminRole
+        }), CancellationToken.None);
+
+        Assert.False(result.IsSuccess);
+        Assert.Equal(400, result.StatusCode);
+        Assert.Contains("Assigning the admin role is not allowed.", result.Errors);
     }
 }
