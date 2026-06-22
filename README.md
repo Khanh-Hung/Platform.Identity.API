@@ -22,4 +22,5 @@
 
 ## Admin
 
-- [ ] `POST /api/identity/users/roles`
+- [x] `GET /api/identity/users` - `Platform.AdminUI/src/features/users/api/usersApi.ts`
+- [x] `POST /api/identity/users/roles` - `Platform.AdminUI/src/features/users/api/usersApi.ts`
