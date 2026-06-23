@@ -118,7 +118,7 @@ public sealed class KeycloakAdminClient : IKeycloakAdminClient
     {
         var accessToken = await GetAccessTokenAsync(cancellationToken);
 
-        using var request = new HttpRequestMessage(HttpMethod.Get, $"/admin/realms/{_options.Realm}/users/{userId}/role-mappings/realm");
+        using var request = new HttpRequestMessage(HttpMethod.Get, $"/admin/realms/{_options.Realm}/users/{userId}/role-mappings/realm/composite");
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
 
         using var response = await _httpClient.SendAsync(request, cancellationToken);
