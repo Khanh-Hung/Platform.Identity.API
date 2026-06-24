@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Platform.BuildingBlocks.Responses;
 using Platform.Identity.API.Application.Features.UserMedias.Commands.SetImage;
-using Platform.Identity.API.Application.Features.UserMedias.Queries.GetImage;
+using Platform.Identity.API.Application.Features.UserMedias.Queries.GetUserImage;
 
 namespace Platform.Identity.API.Presentation.Http;
 
