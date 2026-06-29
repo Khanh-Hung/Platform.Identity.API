@@ -6,6 +6,7 @@ using Platform.Contracts.Messages.Identity;
 using Platform.Identity.API.Application.Abstractions.Messaging;
 using Platform.Identity.API.Application.Features.Users.Mappers;
 using Platform.Identity.API.Application.Features.Users.Notifications;
+using Platform.Identity.API.Application.Features.UserProfiles.Mappers;
 using Platform.Identity.API.Domain;
 using Platform.Identity.API.Infrastructure.Persistence.Models;
 
@@ -35,7 +36,20 @@ public sealed class ProcessKeycloakUserRegisteredMessageHandler : ICommandHandle
         if (userModel is null)
         {
             user = User.Create(command.IdentityId, command.UserName, command.Email, command.FirstName, command.LastName);
-            await repository.AddAsync(user.ToPersistence(), cancellationToken);
+            var persistentUserModel = user.ToPersistence();
+
+            var profile = new UserProfile(
+                persistentUserModel.Id,
+                command.UserName,
+                null,
+                null,
+                null,
+                null,
+                null);
+
+            persistentUserModel.Profile = profile.ToPersistence();
+
+            await repository.AddAsync(persistentUserModel, cancellationToken);
             shouldPublishUserSyncedEvent = true;
         }
         else
