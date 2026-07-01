@@ -35,13 +35,13 @@ public sealed class GetUserImageHandler : IQueryHandler<GetUserImageQuery, UserM
                 x => x.Medias);
 
         if (userModel is null)
-            return Result<UserMediaResponse>.Failure(StatusCodes.Status404NotFound, "User profile not found.");
+            return Result<UserMediaResponse>.Success(null!);
 
         var mediaType = Enum.Parse<UserMediaType>(query.Type, true);
         var media = userModel.Medias.FirstOrDefault(x => x.Type == mediaType);
 
         if (media is null)
-            return Result<UserMediaResponse>.Failure(StatusCodes.Status404NotFound, "User image not found.");
+            return Result<UserMediaResponse>.Success(null!);
 
         return Result<UserMediaResponse>.Success(media.ToResponse());
     }

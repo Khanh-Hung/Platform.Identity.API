@@ -1,7 +1,6 @@
 using Platform.Application.Abstractions.Data;
 using Platform.Application.Messaging;
 using Platform.BuildingBlocks.Responses;
-using Platform.Identity.API.Application.Features.Users.Constants;
 using Platform.Identity.API.Application.Features.Users.Mappers;
 using Platform.Identity.API.Application.Features.Users.Notifications;
 using Platform.Identity.API.Application.Features.Users.Responses;
@@ -28,10 +27,10 @@ public sealed class SyncUserSessionHandler : ICommandHandler<SyncUserSessionComm
     {
         var identityId = _userContext.UserId;
         if (identityId is null)
-            return Result<UserResponse>.Failure(StatusCodes.Status401Unauthorized, UserErrorMessages.CurrentUserInvalid);
+            return Result<UserResponse>.Failure(StatusCodes.Status401Unauthorized, "Current user is invalid.");
 
         if (string.IsNullOrWhiteSpace(_userContext.UserName) || string.IsNullOrWhiteSpace(_userContext.Email))
-            return Result<UserResponse>.Failure(StatusCodes.Status401Unauthorized, UserErrorMessages.CurrentUserTokenDataInvalid);
+            return Result<UserResponse>.Failure(StatusCodes.Status401Unauthorized, "Current user token data is invalid.");
 
         var userModel = await _unitOfWork.GetRepository<UserModel>()
             .FindAsync(x => x.IdentityId == identityId.Value, false, cancellationToken);

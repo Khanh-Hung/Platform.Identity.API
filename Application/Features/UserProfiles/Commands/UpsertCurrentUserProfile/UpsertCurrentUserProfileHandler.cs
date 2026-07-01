@@ -3,7 +3,6 @@ using Platform.Application.Messaging;
 using Platform.BuildingBlocks.Responses;
 using Platform.Identity.API.Application.Features.UserProfiles.Mappers;
 using Platform.Identity.API.Application.Features.UserProfiles.Responses;
-using Platform.Identity.API.Application.Features.Users.Constants;
 using Platform.Identity.API.Domain;
 using Platform.Identity.API.Infrastructure.Persistence.Models;
 using Platform.SystemContext.Abstractions;
@@ -24,7 +23,7 @@ public sealed class UpsertCurrentUserProfileHandler : ICommandHandler<UpsertCurr
     public async Task<Result<UserProfileResponse>> Handle(UpsertCurrentUserProfileCommand command, CancellationToken cancellationToken)
     {
         if (!_userContext.IsAuthenticated || _userContext.UserId is null)
-            return Result<UserProfileResponse>.Failure(StatusCodes.Status401Unauthorized, UserErrorMessages.CurrentUserInvalid);
+            return Result<UserProfileResponse>.Failure(StatusCodes.Status401Unauthorized, "Current user is invalid.");
 
         var userModel = await _unitOfWork
             .GetRepository<UserModel>()
@@ -34,7 +33,7 @@ public sealed class UpsertCurrentUserProfileHandler : ICommandHandler<UpsertCurr
                 cancellationToken);
 
         if (userModel is null)
-            return Result<UserProfileResponse>.Failure(StatusCodes.Status404NotFound, UserErrorMessages.UserProfileNotFound);
+            return Result<UserProfileResponse>.Failure(StatusCodes.Status404NotFound, "User profile not found. Please sync the session first.");
 
         var profileRepository = _unitOfWork.GetRepository<UserProfileModel>();
         var existingProfile = await profileRepository.FindAsync(
