@@ -8,6 +8,7 @@ using Platform.Identity.API.Application.Features.Users.Commands.SyncUserSession;
 using Platform.Identity.API.Application.Features.Users.Queries.GetCurrentUser;
 using Platform.Identity.API.Application.Features.Users.Queries.GetUserById;
 using Platform.Identity.API.Application.Features.Users.Queries.GetAll;
+using Platform.Identity.API.Application.Features.Users.Queries.LookupUser;
 
 namespace Platform.Identity.API.Presentation.Http;
 
@@ -47,6 +48,16 @@ public sealed class UsersController : ControllerBase
     public async Task<IActionResult> Me(CancellationToken cancellationToken)
     {
         var result = await _sender.Send(new GetCurrentUserQuery(), cancellationToken);
+        return result.ToActionResult();
+    }
+
+    /// <summary>
+    /// Looks up a user by exact email or username.
+    /// </summary>
+    [HttpGet("lookup")]
+    public async Task<IActionResult> Lookup([FromQuery] string query, CancellationToken cancellationToken)
+    {
+        var result = await _sender.Send(new LookupUserQuery(query), cancellationToken);
         return result.ToActionResult();
     }
 
