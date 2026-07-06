@@ -17,7 +17,7 @@ public sealed class IdentityUserSyncedOutboxNotification : INotification
     {
         return new IdentityUserSyncedOutboxNotification(new IdentityUserSynced
         {
-            MessageId = Guid.NewGuid(),
+            MessageId = Guid.CreateVersion7(),
             UserId = userId,
             UserName = userName,
             Email = email,
