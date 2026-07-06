@@ -147,8 +147,8 @@ internal sealed class FakeSender : ISender
 {
     public Result<UserResponse> SyncUserSessionResult { get; init; } = Result<UserResponse>.Success(new UserResponse
     {
-        Id = Guid.NewGuid(),
-        IdentityId = Guid.NewGuid(),
+        Id = Guid.CreateVersion7(),
+        IdentityId = Guid.CreateVersion7(),
         UserName = "hung",
         Email = "hung@example.com"
     });
@@ -196,9 +196,9 @@ internal static class IdentityFixtures
         string? firstName = null,
         string? lastName = null)
     {
-        return new UserModel(id ?? Guid.NewGuid())
+        return new UserModel(id ?? Guid.CreateVersion7())
         {
-            IdentityId = identityId ?? Guid.NewGuid(),
+            IdentityId = identityId ?? Guid.CreateVersion7(),
             UserName = userName,
             Email = email,
             FirstName = firstName,

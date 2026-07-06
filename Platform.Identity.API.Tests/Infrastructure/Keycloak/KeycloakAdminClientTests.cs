@@ -41,7 +41,7 @@ public sealed class KeycloakAdminClientTests
                 ClientSecret = "secret"
             }));
 
-        var userId = Guid.NewGuid();
+        var userId = Guid.CreateVersion7();
         await client.AssignRealmRoleAsync(userId, "admin", CancellationToken.None);
 
         Assert.Equal(3, handler.Requests.Count);
@@ -80,7 +80,7 @@ public sealed class KeycloakAdminClientTests
             }));
 
         var exception = await Assert.ThrowsAsync<InvalidOperationException>(() =>
-            client.AssignRealmRoleAsync(Guid.NewGuid(), "admin", CancellationToken.None));
+            client.AssignRealmRoleAsync(Guid.CreateVersion7(), "admin", CancellationToken.None));
 
         Assert.Contains("Failed to get Keycloak admin access token", exception.Message);
     }

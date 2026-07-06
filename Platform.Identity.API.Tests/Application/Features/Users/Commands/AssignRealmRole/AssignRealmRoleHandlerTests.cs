@@ -11,7 +11,7 @@ public sealed class AssignRealmRoleHandlerTests
     {
         var client = new FakeKeycloakAdminClient();
         var handler = new AssignRealmRoleHandler(client);
-        var userId = Guid.NewGuid();
+        var userId = Guid.CreateVersion7();
 
         var result = await handler.Handle(new AssignRealmRoleCommand(new AssignRealmRoleRequest
         {
@@ -33,7 +33,7 @@ public sealed class AssignRealmRoleHandlerTests
     {
         var client = new FakeKeycloakAdminClient();
         var handler = new AssignRealmRoleHandler(client);
-        var userId = Guid.NewGuid();
+        var userId = Guid.CreateVersion7();
 
         var result = await handler.Handle(new AssignRealmRoleCommand(new AssignRealmRoleRequest
         {

@@ -25,7 +25,7 @@ public sealed class SyncUserSessionHandlerTests
     [Fact]
     public async Task Handle_WhenUserDoesNotExist_AddsNewUser()
     {
-        var identityId = Guid.NewGuid();
+        var identityId = Guid.CreateVersion7();
         var repository = new FakeRepository<UserModel>();
         var unitOfWork = new FakeUnitOfWork();
         unitOfWork.RegisterRepository(repository);
@@ -51,7 +51,7 @@ public sealed class SyncUserSessionHandlerTests
     [Fact]
     public async Task Handle_WhenIdentityDataChanged_UpdatesExistingUser()
     {
-        var identityId = Guid.NewGuid();
+        var identityId = Guid.CreateVersion7();
         var user = IdentityFixtures.CreateUserModel(identityId: identityId, userName: "old-name", email: "old@example.com");
         var repository = new FakeRepository<UserModel>(user);
         var unitOfWork = new FakeUnitOfWork();
@@ -78,7 +78,7 @@ public sealed class SyncUserSessionHandlerTests
     [Fact]
     public async Task Handle_WhenIdentityDataIsUnchanged_DoesNotQueueOutboxEvent()
     {
-        var identityId = Guid.NewGuid();
+        var identityId = Guid.CreateVersion7();
         var user = IdentityFixtures.CreateUserModel(identityId: identityId, userName: "hung", email: "hung@example.com");
         var repository = new FakeRepository<UserModel>(user);
         var unitOfWork = new FakeUnitOfWork();

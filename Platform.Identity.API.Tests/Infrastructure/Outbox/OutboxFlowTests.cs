@@ -25,7 +25,7 @@ public sealed class OutboxFlowTests
         var services = CreateServices();
         using var provider = services.BuildServiceProvider();
 
-        await EnqueueNotificationAsync(provider, Guid.NewGuid(), "hung", "hung@example.com");
+        await EnqueueNotificationAsync(provider, Guid.CreateVersion7(), "hung", "hung@example.com");
 
         using (var scope = provider.CreateScope())
         {
@@ -63,7 +63,7 @@ public sealed class OutboxFlowTests
         var services = CreateServices(publisher, maxRetryCount: 1);
         using var provider = services.BuildServiceProvider();
 
-        await EnqueueNotificationAsync(provider, Guid.NewGuid(), "hung", "hung@example.com");
+        await EnqueueNotificationAsync(provider, Guid.CreateVersion7(), "hung", "hung@example.com");
         await DispatchOnceAsync(provider);
 
         var deadLetter = Assert.Single(
@@ -90,7 +90,7 @@ public sealed class OutboxFlowTests
         var services = CreateServices(publisher, maxRetryCount: 3);
         using var provider = services.BuildServiceProvider();
 
-        await EnqueueNotificationAsync(provider, Guid.NewGuid(), "hung", "hung@example.com");
+        await EnqueueNotificationAsync(provider, Guid.CreateVersion7(), "hung", "hung@example.com");
         await DispatchOnceAsync(provider);
 
         Assert.Empty(publisher.PublishedMessages);
@@ -111,7 +111,7 @@ public sealed class OutboxFlowTests
         var services = CreateServices();
         using var provider = services.BuildServiceProvider();
 
-        await EnqueueNotificationAsync(provider, Guid.NewGuid(), "hung", "hung@example.com");
+        await EnqueueNotificationAsync(provider, Guid.CreateVersion7(), "hung", "hung@example.com");
 
         using var scope = provider.CreateScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<IdentityDbContext>();
@@ -135,7 +135,7 @@ public sealed class OutboxFlowTests
         int maxRetryCount = 3)
     {
         var services = new ServiceCollection();
-        var databaseName = Guid.NewGuid().ToString("N");
+        var databaseName = Guid.CreateVersion7().ToString("N");
         services.AddLogging();
         services.AddDbContext<IdentityDbContext>(options =>
             options.UseInMemoryDatabase(databaseName));

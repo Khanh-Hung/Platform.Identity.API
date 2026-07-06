@@ -10,7 +10,7 @@ public sealed class UserReadServiceTests
     [Fact]
     public async Task GetCurrentUserAsync_WhenUserExists_ReturnsMappedResponse()
     {
-        var identityId = Guid.NewGuid();
+        var identityId = Guid.CreateVersion7();
         var repository = new FakeRepository<UserModel>(IdentityFixtures.CreateUserModel(
             identityId: identityId,
             userName: "hung",
@@ -38,7 +38,7 @@ public sealed class UserReadServiceTests
         unitOfWork.RegisterRepository(repository);
         var service = new UserReadService(unitOfWork);
 
-        var result = await service.GetUserEmailProfileAsync(Guid.NewGuid(), CancellationToken.None);
+        var result = await service.GetUserEmailProfileAsync(Guid.CreateVersion7(), CancellationToken.None);
 
         Assert.Null(result);
     }

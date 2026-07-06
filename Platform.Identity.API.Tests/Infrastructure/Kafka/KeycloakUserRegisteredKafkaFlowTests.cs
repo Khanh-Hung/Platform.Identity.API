@@ -34,10 +34,10 @@ public sealed class KeycloakUserRegisteredKafkaFlowTests
         var publisher = new StubKafkaMessagePublisher();
         var provider = CreateServiceProvider(publisher);
         var consumer = CreateConsumer(provider, publisher);
-        var identityId = Guid.NewGuid();
+        var identityId = Guid.CreateVersion7();
         var message = new IdentityUserRegistered
         {
-            MessageId = Guid.NewGuid(),
+            MessageId = Guid.CreateVersion7(),
             UserId = identityId,
             UserName = "hung",
             Email = "hung@example.com",
@@ -87,10 +87,10 @@ public sealed class KeycloakUserRegisteredKafkaFlowTests
     {
         var provider = CreateServiceProvider();
         var consumer = CreateConsumer(provider);
-        var identityId = Guid.NewGuid();
+        var identityId = Guid.CreateVersion7();
         var message = new IdentityUserRegistered
         {
-            MessageId = Guid.NewGuid(),
+            MessageId = Guid.CreateVersion7(),
             UserId = identityId,
             UserName = "hung",
             Email = "hung@example.com",
@@ -123,7 +123,7 @@ public sealed class KeycloakUserRegisteredKafkaFlowTests
         publisher ??= new StubKafkaMessagePublisher();
 
         var services = new ServiceCollection();
-        var databaseName = Guid.NewGuid().ToString("N");
+        var databaseName = Guid.CreateVersion7().ToString("N");
         services.AddLogging();
         services.AddDbContext<IdentityDbContext>(options => options.UseInMemoryDatabase(databaseName));
         services.AddScoped<BaseDbContext>(sp => sp.GetRequiredService<IdentityDbContext>());

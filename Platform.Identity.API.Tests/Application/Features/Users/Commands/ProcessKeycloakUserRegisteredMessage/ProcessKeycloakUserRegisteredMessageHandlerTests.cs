@@ -20,7 +20,7 @@ public sealed class ProcessKeycloakUserRegisteredMessageHandlerTests
         var userRepository = new FakeRepository<UserModel>();
         var inboxRepository = new FakeRepository<InboxMessageModel>(new InboxMessageModel
         {
-            MessageId = Guid.NewGuid(),
+            MessageId = Guid.CreateVersion7(),
             ConsumerGroup = "identity-api-keycloak-user-registered",
             MessageType = IdentityMessageTypes.IdentityUserRegistered,
             ProcessedAt = DateTime.UtcNow
@@ -31,7 +31,7 @@ public sealed class ProcessKeycloakUserRegisteredMessageHandlerTests
         var processedMessage = inboxRepository.Entities.Single();
         var command = new ProcessKeycloakUserRegisteredMessageCommand(
             processedMessage.MessageId,
-            Guid.NewGuid(),
+            Guid.CreateVersion7(),
             "hung",
             "hung@example.com",
             DateTime.UtcNow,
@@ -49,7 +49,7 @@ public sealed class ProcessKeycloakUserRegisteredMessageHandlerTests
     [Fact]
     public async Task Handle_WhenUserDoesNotExist_AddsUserAndQueuesOutboxEvent()
     {
-        var identityId = Guid.NewGuid();
+        var identityId = Guid.CreateVersion7();
         var unitOfWork = new FakeUnitOfWork();
         var userRepository = new FakeRepository<UserModel>();
         var inboxRepository = new FakeRepository<InboxMessageModel>();
@@ -57,7 +57,7 @@ public sealed class ProcessKeycloakUserRegisteredMessageHandlerTests
         unitOfWork.RegisterRepository(inboxRepository);
         IInboxStore inboxStore = new InboxStore(unitOfWork);
         var command = new ProcessKeycloakUserRegisteredMessageCommand(
-            Guid.NewGuid(),
+            Guid.CreateVersion7(),
             identityId,
             "hung",
             "hung@example.com",
@@ -91,7 +91,7 @@ public sealed class ProcessKeycloakUserRegisteredMessageHandlerTests
     [Fact]
     public async Task Handle_WhenIdentityDataChanged_UpdatesUserAndQueuesOutboxEvent()
     {
-        var identityId = Guid.NewGuid();
+        var identityId = Guid.CreateVersion7();
         var existingUser = IdentityFixtures.CreateUserModel(
             identityId: identityId,
             userName: "old-name",
@@ -105,7 +105,7 @@ public sealed class ProcessKeycloakUserRegisteredMessageHandlerTests
         unitOfWork.RegisterRepository(inboxRepository);
         IInboxStore inboxStore = new InboxStore(unitOfWork);
         var command = new ProcessKeycloakUserRegisteredMessageCommand(
-            Guid.NewGuid(),
+            Guid.CreateVersion7(),
             identityId,
             "new-name",
             "new@example.com",

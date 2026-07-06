@@ -25,7 +25,7 @@ public sealed class IdentityUserSyncKafkaFlowTests
     {
         var services = CreateServices();
         using var provider = services.BuildServiceProvider();
-        var identityId = Guid.NewGuid();
+        var identityId = Guid.CreateVersion7();
 
         IdentityUserSyncedOutboxNotification notification;
         using (var scope = provider.CreateScope())
@@ -90,7 +90,7 @@ public sealed class IdentityUserSyncKafkaFlowTests
     private static ServiceCollection CreateServices(FakeKafkaMessagePublisher? publisher = null)
     {
         var services = new ServiceCollection();
-        var databaseName = Guid.NewGuid().ToString("N");
+        var databaseName = Guid.CreateVersion7().ToString("N");
         services.AddLogging();
         services.AddDbContext<IdentityDbContext>(options =>
             options.UseInMemoryDatabase(databaseName));

@@ -15,7 +15,7 @@ public sealed class GetCurrentUserHandlerTests
         var handler = new GetCurrentUserHandler(
             new FakeUserContext
             {
-                UserId = Guid.NewGuid(),
+                UserId = Guid.CreateVersion7(),
                 IsAuthenticated = true,
                 UserName = null,
                 Email = "hung@example.com"
@@ -32,7 +32,7 @@ public sealed class GetCurrentUserHandlerTests
     [Fact]
     public async Task Handle_WhenProfileIsMissing_Returns404()
     {
-        var identityId = Guid.NewGuid();
+        var identityId = Guid.CreateVersion7();
         var handler = new GetCurrentUserHandler(
             new FakeUserContext
             {
@@ -56,10 +56,10 @@ public sealed class GetCurrentUserHandlerTests
     [Fact]
     public async Task Handle_WhenProfileIsMissing_SyncsSessionAndReturnsCurrentUser()
     {
-        var identityId = Guid.NewGuid();
+        var identityId = Guid.CreateVersion7();
         var response = new CurrentUserResponse
         {
-            Id = Guid.NewGuid(),
+            Id = Guid.CreateVersion7(),
             IdentityId = identityId,
             UserName = "hung",
             Email = "hung@example.com"
@@ -84,10 +84,10 @@ public sealed class GetCurrentUserHandlerTests
     [Fact]
     public async Task Handle_WhenProfileExists_ReturnsCurrentUserWithoutSync()
     {
-        var identityId = Guid.NewGuid();
+        var identityId = Guid.CreateVersion7();
         var response = new CurrentUserResponse
         {
-            Id = Guid.NewGuid(),
+            Id = Guid.CreateVersion7(),
             IdentityId = identityId,
             UserName = "hung",
             Email = "hung@example.com"
