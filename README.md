@@ -13,12 +13,15 @@
 ## Authenticated
 
 - [x] `GET /api/identity/users/me` - `Platform.MerchantUI/src/features/account/hooks/use-account.ts`
-- [x] `GET /api/identity/users/{id}` - `Platform.MerchantUI/src/features/store/queries/store-manage-queries.ts`, `Platform.MerchantUI/src/features/account/screens/AccountScreen.tsx`
+- [x] `GET /api/identity/users/{id}` - `Platform.MerchantUI/src/features/store/queries/store-manage-queries.ts`, `Platform.MerchantUI/src/features/account/screens/AccountScreen.tsx`, `Platform.AdminUI/src/features/users/api/usersApi.ts`
 - [x] `POST /api/identity/users/sync` - `Platform.MerchantUI/src/features/account/hooks/use-account.ts`
 - [x] `GET /api/identity/users/me/images/{type}` - `Platform.MerchantUI/src/features/account/hooks/use-account.ts`, `Platform.MerchantUI/src/shared/components/shell/header.tsx`
 - [x] `PUT /api/identity/users/me/images/{type}` - `Platform.MerchantUI/src/features/account/screens/ProfileScreen.tsx`
 - [x] `GET /api/identity/users/me/profile` - `Platform.MerchantUI/src/features/account/hooks/use-account.ts`
 - [x] `PUT /api/identity/users/me/profile` - `Platform.MerchantUI/src/features/account/screens/ProfileScreen.tsx`
+- [x] `GET /api/identity/users/lookup` - `Platform.MerchantUI/src/features/store/queries/store-manage-queries.ts`
+- [x] `GET /api/identity/users/{id}/images/{type}` - `Platform.MerchantUI/src/features/store/queries/store-manage-queries.ts`
+
 
 ## Admin
 
