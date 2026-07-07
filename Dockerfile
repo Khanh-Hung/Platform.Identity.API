@@ -9,7 +9,6 @@ COPY ["Platform.BuildingBlocks/Platform.BuildingBlocks.csproj", "Platform.Buildi
 COPY ["Platform.Contracts/Platform.Contracts.csproj", "Platform.Contracts/"]
 COPY ["Platform.Infrastructure/Platform.Infrastructure.csproj", "Platform.Infrastructure/"]
 COPY ["Platform.Messaging/Platform.Messaging.csproj", "Platform.Messaging/"]
-COPY ["Platform.SharedKernel/Platform.SharedKernel.csproj", "Platform.SharedKernel/"]
 COPY ["Platform.SystemContext/Platform.SystemContext.csproj", "Platform.SystemContext/"]
 
 RUN dotnet restore "Platform.Identity.API/Platform.Identity.API.csproj"
@@ -22,7 +21,6 @@ COPY ["Platform.BuildingBlocks/", "Platform.BuildingBlocks/"]
 COPY ["Platform.Contracts/", "Platform.Contracts/"]
 COPY ["Platform.Infrastructure/", "Platform.Infrastructure/"]
 COPY ["Platform.Messaging/", "Platform.Messaging/"]
-COPY ["Platform.SharedKernel/", "Platform.SharedKernel/"]
 COPY ["Platform.SystemContext/", "Platform.SystemContext/"]
 
 WORKDIR "/src/Platform.Identity.API"
