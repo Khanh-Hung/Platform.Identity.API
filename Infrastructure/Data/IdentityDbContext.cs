@@ -41,5 +41,11 @@ namespace Platform.Identity.API.Infrastructure.Data
 
             base.OnModelCreating(modelBuilder);
         }
+
+        protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+        {
+            configurationBuilder.Properties<Enum>()
+                .HaveConversion<string>();
+        }
     }
 }
