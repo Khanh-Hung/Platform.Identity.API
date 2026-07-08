@@ -22,12 +22,20 @@ namespace Platform.Identity.API.Application.Features.UserMedias.Queries.GetUserI
             if (!Enum.TryParse<UserMediaType>(query.Type, true, out var mediaType))
                 return Result<UserMediaResponse>.Failure(StatusCodes.Status400BadRequest, "Invalid image type.");
 
+            var userRepository = _unitOfWork.GetRepository<UserModel>();
+            var user = await userRepository.FindAsync(
+                x => x.Id == query.UserId || x.IdentityId == query.UserId,
+                true,
+                cancellationToken);
+
+            if (user is null)
+                return Result<UserMediaResponse>.Success(null!);
+
             var mediaRepository = _unitOfWork.GetRepository<UserMediaModel>();
             var media = await mediaRepository.FindAsync(
-                x => (x.UserId == query.UserId || x.User.IdentityId == query.UserId) && x.Type == mediaType,
+                x => x.UserId == user.Id && x.Type == mediaType,
                 true,
-                cancellationToken,
-                x => x.User);
+                cancellationToken);
 
             if (media is null)
                 return Result<UserMediaResponse>.Success(null!);
