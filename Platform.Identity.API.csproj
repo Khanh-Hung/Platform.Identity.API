@@ -12,6 +12,9 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
+    <PackageReference Include="Google.Protobuf" Version="3.27.2" />
+    <PackageReference Include="Grpc.AspNetCore" Version="2.66.0" />
+    <PackageReference Include="Grpc.Tools" Version="2.66.0" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>
@@ -24,6 +27,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Protobuf Include="..\Platform.Contracts\Protos\Common\common.proto" GrpcServices="None" AdditionalImportDirs="..\Platform.Contracts\Protos" />
+    <Protobuf Include="..\Platform.Contracts\Protos\Identity\identity_integration.proto" GrpcServices="Server" AdditionalImportDirs="..\Platform.Contracts\Protos" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Platform.Contracts\Grpc\ResponseStatusExtensions.cs" Link="Grpc\ResponseStatusExtensions.cs" />
     <Compile Include="..\Platform.Contracts\Messages\Identity\IdentityMessageTypes.cs" Link="Contracts\Messages\Identity\IdentityMessageTypes.cs" />
     <Compile Include="..\Platform.Contracts\Messages\Identity\IdentityUserRegistered.cs" Link="Contracts\Messages\Identity\IdentityUserRegistered.cs" />
     <Compile Include="..\Platform.Contracts\Messages\Identity\IdentityUserSynced.cs" Link="Contracts\Messages\Identity\IdentityUserSynced.cs" />
