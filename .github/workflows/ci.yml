@@ -25,5 +25,5 @@ jobs:
       test_path: 'Identity.API.Tests/Identity.API.Tests.csproj'
       dependencies: 'Platform-System/Api,Platform-System/Application,Platform-System/Infrastructure,Platform-System/SystemContext,Platform-System/BuildingBlocks,Platform-System/Domain,Platform-System/Contracts,Platform-System/Messaging'
       push_image: true
-      image_name: 'platform-identity-api'
+      image_name: 'identity-api'
 
