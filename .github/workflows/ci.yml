@@ -18,12 +18,12 @@ permissions:
 
 jobs:
   build:
-    uses: Platform-System/Platform.CI-CD/.github/workflows/build-dotnet.yml@main
+    uses: Platform-System/CI-CD/.github/workflows/build-dotnet.yml@main
     secrets: inherit
     with:
-      project_path: 'Platform.Identity.sln'
-      test_path: 'Platform.Identity.API.Tests/Platform.Identity.API.Tests.csproj'
-      dependencies: 'Platform-System/Platform.Api,Platform-System/Platform.Application,Platform-System/Platform.Infrastructure,Platform-System/Platform.SystemContext,Platform-System/Platform.BuildingBlocks,Platform-System/Platform.Domain,Platform-System/Platform.Contracts,Platform-System/Platform.Messaging'
+      project_path: 'Identity.sln'
+      test_path: 'Identity.API.Tests/Identity.API.Tests.csproj'
+      dependencies: 'Platform-System/Api,Platform-System/Application,Platform-System/Infrastructure,Platform-System/SystemContext,Platform-System/BuildingBlocks,Platform-System/Domain,Platform-System/Contracts,Platform-System/Messaging'
       push_image: true
       image_name: 'platform-identity-api'
 
