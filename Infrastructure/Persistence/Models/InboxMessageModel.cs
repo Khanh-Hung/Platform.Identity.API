@@ -1,7 +1,7 @@
-using Platform.Domain.Common;
+using Domain.Common;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Platform.Identity.API.Infrastructure.Persistence.Models;
+namespace Identity.API.Infrastructure.Persistence.Models;
 
 [Table("InboxMessages")]
 public sealed class InboxMessageModel : Entity

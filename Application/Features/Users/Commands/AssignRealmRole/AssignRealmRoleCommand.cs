@@ -1,6 +1,6 @@
-using Platform.Application.Messaging;
+using Application.Messaging;
 
-namespace Platform.Identity.API.Application.Features.Users.Commands.AssignRealmRole;
+namespace Identity.API.Application.Features.Users.Commands.AssignRealmRole;
 
 public sealed class AssignRealmRoleCommand : ICommand<AssignRealmRoleResponse>
 {

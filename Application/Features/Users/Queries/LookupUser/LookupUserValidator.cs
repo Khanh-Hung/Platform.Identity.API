@@ -1,6 +1,6 @@
 using FluentValidation;
 
-namespace Platform.Identity.API.Application.Features.Users.Queries.LookupUser;
+namespace Identity.API.Application.Features.Users.Queries.LookupUser;
 
 public sealed class LookupUserValidator : AbstractValidator<LookupUserQuery>
 {

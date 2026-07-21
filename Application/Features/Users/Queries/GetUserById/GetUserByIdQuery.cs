@@ -1,7 +1,7 @@
-using Platform.Application.Messaging;
-using Platform.Identity.API.Application.Features.Users.Responses;
+using Application.Messaging;
+using Identity.API.Application.Features.Users.Responses;
 
-namespace Platform.Identity.API.Application.Features.Users.Queries.GetUserById;
+namespace Identity.API.Application.Features.Users.Queries.GetUserById;
 
 public sealed class GetUserByIdQuery : IQuery<UserResponse>
 {

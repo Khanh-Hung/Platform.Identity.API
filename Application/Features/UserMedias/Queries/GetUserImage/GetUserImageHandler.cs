@@ -1,14 +1,14 @@
 using Microsoft.AspNetCore.Http;
-using Platform.Application.Abstractions.Data;
-using Platform.Application.Messaging;
-using Platform.BuildingBlocks.Abstractions;
-using Platform.BuildingBlocks.Responses;
-using Platform.Identity.API.Application.Features.UserMedias.Mappers;
-using Platform.Identity.API.Application.Features.UserMedias.Responses;
-using Platform.Identity.API.Domain.Enums;
-using Platform.Identity.API.Infrastructure.Persistence.Models;
+using Application.Abstractions.Data;
+using Application.Messaging;
+using BuildingBlocks.Abstractions;
+using BuildingBlocks.Responses;
+using Identity.API.Application.Features.UserMedias.Mappers;
+using Identity.API.Application.Features.UserMedias.Responses;
+using Identity.API.Domain.Enums;
+using Identity.API.Infrastructure.Persistence.Models;
 
-namespace Platform.Identity.API.Application.Features.UserMedias.Queries.GetUserImage;
+namespace Identity.API.Application.Features.UserMedias.Queries.GetUserImage;
 
 public sealed class GetUserImageHandler : IQueryHandler<GetUserImageQuery, UserMediaResponse>
 {

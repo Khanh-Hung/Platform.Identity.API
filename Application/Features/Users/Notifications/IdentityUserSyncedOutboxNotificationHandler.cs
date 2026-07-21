@@ -1,7 +1,7 @@
 using MediatR;
-using Platform.Identity.API.Application.Abstractions.Messaging;
+using Identity.API.Application.Abstractions.Messaging;
 
-namespace Platform.Identity.API.Application.Features.Users.Notifications;
+namespace Identity.API.Application.Features.Users.Notifications;
 
 public sealed class IdentityUserSyncedOutboxNotificationHandler : INotificationHandler<IdentityUserSyncedOutboxNotification>
 {

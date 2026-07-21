@@ -1,21 +1,21 @@
 using Microsoft.EntityFrameworkCore;
-using Platform.Identity.API.Infrastructure.Data;
-using Platform.Infrastructure.DependencyInjection;
-using Platform.SystemContext.DependencyInjection;
-using Platform.BuildingBlocks.DependencyInjection;
-using Platform.Infrastructure.Data;
-using Platform.Identity.API.Application.Abstractions.Users;
-using Platform.Identity.API.Application.Features.Users.Services;
-using Platform.Identity.API.Infrastructure.Keycloak;
-using Platform.Identity.API.Infrastructure.Configurations;
-using Platform.Identity.API.Infrastructure.Constants;
-using Platform.Identity.API.Infrastructure.Outbox;
-using Platform.Identity.API.Infrastructure.Persistence.Inbox;
-using Platform.Messaging.DependencyInjection;
-using Platform.Identity.API.Application.Abstractions.Messaging;
-using Platform.Identity.API.Consumers;
+using Identity.API.Infrastructure.Data;
+using Infrastructure.DependencyInjection;
+using SystemContext.DependencyInjection;
+using BuildingBlocks.DependencyInjection;
+using Infrastructure.Data;
+using Identity.API.Application.Abstractions.Users;
+using Identity.API.Application.Features.Users.Services;
+using Identity.API.Infrastructure.Keycloak;
+using Identity.API.Infrastructure.Configurations;
+using Identity.API.Infrastructure.Constants;
+using Identity.API.Infrastructure.Outbox;
+using Identity.API.Infrastructure.Persistence.Inbox;
+using Messaging.DependencyInjection;
+using Identity.API.Application.Abstractions.Messaging;
+using Identity.API.Consumers;
 
-namespace Platform.Identity.API.Infrastructure.DependencyInjection;
+namespace Identity.API.Infrastructure.DependencyInjection;
 
 public static class DependencyInjection
 {

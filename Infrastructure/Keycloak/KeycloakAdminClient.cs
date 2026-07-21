@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Options;
-using Platform.Identity.API.Application.Abstractions.Users;
-using Platform.Identity.API.Infrastructure.Keycloak.Constants;
+using Identity.API.Application.Abstractions.Users;
+using Identity.API.Infrastructure.Keycloak.Constants;
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
@@ -10,7 +10,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Platform.Identity.API.Infrastructure.Keycloak;
+namespace Identity.API.Infrastructure.Keycloak;
 
 /// <summary>
 /// Client mỏng để gọi Keycloak Admin API.

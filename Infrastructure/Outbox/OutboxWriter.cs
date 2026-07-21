@@ -1,10 +1,10 @@
 using System.Text.Json;
-using Platform.Application.Abstractions.Data;
-using Platform.Contracts.Messages.Identity;
-using Platform.Identity.API.Application.Abstractions.Messaging;
-using Platform.Identity.API.Infrastructure.Persistence.Models;
+using Application.Abstractions.Data;
+using Contracts.Messages.Identity;
+using Identity.API.Application.Abstractions.Messaging;
+using Identity.API.Infrastructure.Persistence.Models;
 
-namespace Platform.Identity.API.Infrastructure.Outbox;
+namespace Identity.API.Infrastructure.Outbox;
 
 public sealed class OutboxWriter : IOutboxWriter
 {

@@ -1,6 +1,6 @@
 using FluentValidation;
 
-namespace Platform.Identity.API.Application.Features.Users.Commands.AssignRealmRole;
+namespace Identity.API.Application.Features.Users.Commands.AssignRealmRole;
 
 public sealed class AssignRealmRoleValidator : AbstractValidator<AssignRealmRoleCommand>
 {

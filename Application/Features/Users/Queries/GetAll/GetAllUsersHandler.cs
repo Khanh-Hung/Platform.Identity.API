@@ -1,13 +1,13 @@
 using System.Linq.Expressions;
-using Platform.Application.Abstractions.Data;
-using Platform.Application.Messaging;
-using Platform.BuildingBlocks.Responses;
-using Platform.Identity.API.Application.Abstractions.Users;
-using Platform.Identity.API.Application.Features.Users.Mappers;
-using Platform.Identity.API.Application.Features.Users.Responses;
-using Platform.Identity.API.Infrastructure.Persistence.Models;
+using Application.Abstractions.Data;
+using Application.Messaging;
+using BuildingBlocks.Responses;
+using Identity.API.Application.Abstractions.Users;
+using Identity.API.Application.Features.Users.Mappers;
+using Identity.API.Application.Features.Users.Responses;
+using Identity.API.Infrastructure.Persistence.Models;
 
-namespace Platform.Identity.API.Application.Features.Users.Queries.GetAll;
+namespace Identity.API.Application.Features.Users.Queries.GetAll;
 
 public sealed class GetAllUsersHandler : IQueryHandler<GetAllUsersQuery, PagedResult<UserResponse>>
 {

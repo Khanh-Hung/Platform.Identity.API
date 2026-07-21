@@ -1,8 +1,8 @@
-using Platform.Domain.Common;
-using Platform.Identity.API.Domain.Enums;
+using Domain.Common;
+using Identity.API.Domain.Enums;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Platform.Identity.API.Infrastructure.Persistence.Models
+namespace Identity.API.Infrastructure.Persistence.Models
 {
     [Table("UserMedias")]
     public sealed class UserMediaModel : Entity

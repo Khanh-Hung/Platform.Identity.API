@@ -1,9 +1,9 @@
-using Platform.Identity.API.Application.Features.UserMedias.Responses;
-using Platform.Identity.API.Domain;
-using Platform.Identity.API.Domain.Enums;
-using Platform.Identity.API.Infrastructure.Persistence.Models;
+using Identity.API.Application.Features.UserMedias.Responses;
+using Identity.API.Domain;
+using Identity.API.Domain.Enums;
+using Identity.API.Infrastructure.Persistence.Models;
 
-namespace Platform.Identity.API.Application.Features.UserMedias.Mappers;
+namespace Identity.API.Application.Features.UserMedias.Mappers;
 
 public static class UserMediaResponseMapper
 {

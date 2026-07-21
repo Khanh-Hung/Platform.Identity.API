@@ -1,4 +1,4 @@
-namespace Platform.Identity.API.Application.Features.UserMedias.Commands.SetImage;
+namespace Identity.API.Application.Features.UserMedias.Commands.SetImage;
 
 public sealed class SetUserImageRequest
 {

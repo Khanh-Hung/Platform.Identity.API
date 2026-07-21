@@ -1,7 +1,7 @@
-using Platform.Common.Grpc;
-using Platform.Identity.Grpc;
+using Common.Grpc;
+using Identity.Grpc;
 
-namespace Platform.Identity.API.Presentation.Grpc;
+namespace Identity.API.Presentation.Grpc;
 
 public static class IdentityIntegrationResponses
 {

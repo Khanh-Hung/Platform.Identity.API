@@ -1,8 +1,8 @@
-using Platform.Application.Messaging;
-using Platform.BuildingBlocks.Responses;
-using Platform.Identity.API.Application.Abstractions.Users;
+using Application.Messaging;
+using BuildingBlocks.Responses;
+using Identity.API.Application.Abstractions.Users;
 
-namespace Platform.Identity.API.Application.Features.Users.Commands.AssignRealmRole;
+namespace Identity.API.Application.Features.Users.Commands.AssignRealmRole;
 
 public sealed class AssignRealmRoleHandler : ICommandHandler<AssignRealmRoleCommand, AssignRealmRoleResponse>
 {

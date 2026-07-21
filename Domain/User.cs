@@ -1,6 +1,6 @@
-using Platform.Domain.Common;
+using Domain.Common;
 
-namespace Platform.Identity.API.Domain
+namespace Identity.API.Domain
 {
     public class User : AggregateRoot
     {

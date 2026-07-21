@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace Platform.Identity.API.Infrastructure.Data.Migrations
+namespace Identity.API.Infrastructure.Data.Migrations
 {
     public partial class RemoveAuthorizationTables : Migration
     {

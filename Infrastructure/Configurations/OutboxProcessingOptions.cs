@@ -1,4 +1,4 @@
-namespace Platform.Identity.API.Infrastructure.Configurations;
+namespace Identity.API.Infrastructure.Configurations;
 
 public sealed class OutboxProcessingOptions
 {

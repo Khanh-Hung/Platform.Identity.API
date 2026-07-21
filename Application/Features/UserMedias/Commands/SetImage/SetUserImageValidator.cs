@@ -1,8 +1,8 @@
 using FluentValidation;
-using Platform.Identity.API.Domain.Enums;
+using Identity.API.Domain.Enums;
 using System;
 
-namespace Platform.Identity.API.Application.Features.UserMedias.Commands.SetImage;
+namespace Identity.API.Application.Features.UserMedias.Commands.SetImage;
 
 public sealed class SetUserImageValidator : AbstractValidator<SetUserImageCommand>
 {

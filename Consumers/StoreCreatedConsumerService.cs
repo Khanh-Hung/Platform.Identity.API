@@ -6,20 +6,20 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using Platform.Application.Abstractions.Data;
-using Platform.BuildingBlocks.DateTimes;
-using Platform.Contracts.Messages.Stores;
-using Platform.Identity.API.Application.Abstractions.Users;
-using Platform.Identity.API.Application.Abstractions.Messaging;
-using Platform.Identity.API.Infrastructure.Configurations;
-using Platform.Identity.API.Infrastructure.Data;
-using Platform.Identity.API.Infrastructure.Persistence.Models;
-using Platform.Messaging.Abstractions;
-using Platform.Messaging.Helpers;
-using Platform.Messaging.Hosting;
-using Platform.Messaging.Models;
+using Application.Abstractions.Data;
+using BuildingBlocks.DateTimes;
+using Contracts.Messages.Stores;
+using Identity.API.Application.Abstractions.Users;
+using Identity.API.Application.Abstractions.Messaging;
+using Identity.API.Infrastructure.Configurations;
+using Identity.API.Infrastructure.Data;
+using Identity.API.Infrastructure.Persistence.Models;
+using Messaging.Abstractions;
+using Messaging.Helpers;
+using Messaging.Hosting;
+using Messaging.Models;
 
-namespace Platform.Identity.API.Consumers;
+namespace Identity.API.Consumers;
 
 public sealed class StoreCreatedConsumerService
     : KafkaJsonConsumerWithPersistentRetryBase<StoreCreated, StoreCreatedConsumerOptions>

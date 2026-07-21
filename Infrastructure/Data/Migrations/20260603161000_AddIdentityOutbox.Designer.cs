@@ -4,11 +4,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using Platform.Identity.API.Infrastructure.Data;
+using Identity.API.Infrastructure.Data;
 
 #nullable disable
 
-namespace Platform.Identity.API.Infrastructure.Data.Migrations
+namespace Identity.API.Infrastructure.Data.Migrations
 {
     [DbContext(typeof(IdentityDbContext))]
     [Migration("20260603161000_AddIdentityOutbox")]
@@ -23,7 +23,7 @@ namespace Platform.Identity.API.Infrastructure.Data.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Platform.Identity.API.Infrastructure.Persistence.Models.OutboxMessageModel", b =>
+            modelBuilder.Entity("Identity.API.Infrastructure.Persistence.Models.OutboxMessageModel", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -79,7 +79,7 @@ namespace Platform.Identity.API.Infrastructure.Data.Migrations
                     b.ToTable("OutboxMessages");
                 });
 
-            modelBuilder.Entity("Platform.Identity.API.Infrastructure.Persistence.Models.UserModel", b =>
+            modelBuilder.Entity("Identity.API.Infrastructure.Persistence.Models.UserModel", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()

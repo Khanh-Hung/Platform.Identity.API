@@ -1,7 +1,7 @@
 using FluentValidation;
-using Platform.BuildingBlocks.DateTimes;
+using BuildingBlocks.DateTimes;
 
-namespace Platform.Identity.API.Application.Features.UserProfiles.Commands.UpsertCurrentUserProfile;
+namespace Identity.API.Application.Features.UserProfiles.Commands.UpsertCurrentUserProfile;
 
 public sealed class UpsertCurrentUserProfileValidator : AbstractValidator<UpsertCurrentUserProfileCommand>
 {

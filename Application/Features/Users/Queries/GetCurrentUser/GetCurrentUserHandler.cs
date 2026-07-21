@@ -1,12 +1,12 @@
-using Platform.Identity.API.Application.Abstractions.Users;
-using Platform.Application.Messaging;
-using Platform.BuildingBlocks.Responses;
-using Platform.Identity.API.Application.Features.Users.Commands.SyncUserSession;
-using Platform.Identity.API.Application.Features.Users.Responses;
-using Platform.SystemContext.Abstractions;
+using Identity.API.Application.Abstractions.Users;
+using Application.Messaging;
+using BuildingBlocks.Responses;
+using Identity.API.Application.Features.Users.Commands.SyncUserSession;
+using Identity.API.Application.Features.Users.Responses;
+using SystemContext.Abstractions;
 using MediatR;
 
-namespace Platform.Identity.API.Application.Features.Users.Queries.GetCurrentUser;
+namespace Identity.API.Application.Features.Users.Queries.GetCurrentUser;
 
 public sealed class GetCurrentUserHandler : IQueryHandler<GetCurrentUserQuery, CurrentUserResponse>
 {

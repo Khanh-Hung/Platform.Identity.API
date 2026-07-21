@@ -1,14 +1,14 @@
-using Platform.Application.Abstractions.Data;
-using Platform.Application.Messaging;
-using Platform.BuildingBlocks.Responses;
-using Platform.Identity.API.Application.Features.Users.Mappers;
-using Platform.Identity.API.Application.Features.Users.Notifications;
-using Platform.Identity.API.Application.Features.Users.Responses;
-using Platform.Identity.API.Domain;
-using Platform.Identity.API.Infrastructure.Persistence.Models;
-using Platform.SystemContext.Abstractions;
+using Application.Abstractions.Data;
+using Application.Messaging;
+using BuildingBlocks.Responses;
+using Identity.API.Application.Features.Users.Mappers;
+using Identity.API.Application.Features.Users.Notifications;
+using Identity.API.Application.Features.Users.Responses;
+using Identity.API.Domain;
+using Identity.API.Infrastructure.Persistence.Models;
+using SystemContext.Abstractions;
 
-namespace Platform.Identity.API.Application.Features.Users.Commands.SyncUserSession;
+namespace Identity.API.Application.Features.Users.Commands.SyncUserSession;
 
 public sealed class SyncUserSessionHandler : ICommandHandler<SyncUserSessionCommand, UserResponse>
 {

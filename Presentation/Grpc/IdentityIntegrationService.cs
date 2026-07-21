@@ -1,9 +1,9 @@
 using Grpc.Core;
 using MediatR;
-using Platform.Identity.API.Application.Features.Users.Queries.GetUserById;
-using Platform.Identity.Grpc;
+using Identity.API.Application.Features.Users.Queries.GetUserById;
+using Identity.Grpc;
 
-namespace Platform.Identity.API.Presentation.Grpc;
+namespace Identity.API.Presentation.Grpc;
 
 public sealed class IdentityIntegrationService : IdentityIntegration.IdentityIntegrationBase
 {

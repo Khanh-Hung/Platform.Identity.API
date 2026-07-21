@@ -1,7 +1,7 @@
-using Platform.Contracts.Messages.Identity;
-using Platform.Messaging.Models;
+using Contracts.Messages.Identity;
+using Messaging.Models;
 
-namespace Platform.Identity.API.Infrastructure.Messaging;
+namespace Identity.API.Infrastructure.Messaging;
 
 public sealed class IdentityUserSyncedDeadLetterEnvelope : KafkaDeadLetterEnvelope<IdentityUserSynced>
 {

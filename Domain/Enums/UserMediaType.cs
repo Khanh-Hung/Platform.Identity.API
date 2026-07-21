@@ -1,4 +1,4 @@
-namespace Platform.Identity.API.Domain.Enums
+namespace Identity.API.Domain.Enums
 {
     public enum UserMediaType
     {

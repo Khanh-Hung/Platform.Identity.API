@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace Platform.Identity.API.Infrastructure.Data.Migrations
+namespace Identity.API.Infrastructure.Data.Migrations
 {
     [DbContext(typeof(IdentityDbContext))]
     [Migration("20260612190000_AddKeycloakUserRegisteredInboxAndRetry")]

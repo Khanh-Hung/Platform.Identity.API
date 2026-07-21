@@ -1,4 +1,4 @@
-namespace Platform.Identity.API.Infrastructure.Keycloak;
+namespace Identity.API.Infrastructure.Keycloak;
 
 public sealed class KeycloakAdminOptions
 {

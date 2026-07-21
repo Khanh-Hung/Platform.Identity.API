@@ -1,8 +1,8 @@
-using Platform.Identity.API.Application.Features.Users.Responses;
-using Platform.Identity.API.Domain;
-using Platform.Identity.API.Infrastructure.Persistence.Models;
+using Identity.API.Application.Features.Users.Responses;
+using Identity.API.Domain;
+using Identity.API.Infrastructure.Persistence.Models;
 
-namespace Platform.Identity.API.Application.Features.Users.Mappers;
+namespace Identity.API.Application.Features.Users.Mappers;
 
 public static class CurrentUserResponseMapper
 {

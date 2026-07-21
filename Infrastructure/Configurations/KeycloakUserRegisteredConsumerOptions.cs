@@ -1,6 +1,6 @@
-using Platform.Messaging.Configurations;
+using Messaging.Configurations;
 
-namespace Platform.Identity.API.Infrastructure.Configurations;
+namespace Identity.API.Infrastructure.Configurations;
 
 public sealed class KeycloakUserRegisteredConsumerOptions : KafkaConsumerTopicRetryOptions
 {

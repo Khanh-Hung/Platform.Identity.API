@@ -1,4 +1,4 @@
-namespace Platform.Identity.API.Infrastructure.Constants;
+namespace Identity.API.Infrastructure.Constants;
 
 public static class ConfigurationValidationMessages
 {

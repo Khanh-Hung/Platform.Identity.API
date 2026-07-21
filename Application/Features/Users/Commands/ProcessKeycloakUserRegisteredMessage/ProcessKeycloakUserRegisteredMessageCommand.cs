@@ -1,7 +1,7 @@
 using MediatR;
-using Platform.Application.Messaging;
+using Application.Messaging;
 
-namespace Platform.Identity.API.Application.Features.Users.Commands.ProcessKeycloakUserRegisteredMessage;
+namespace Identity.API.Application.Features.Users.Commands.ProcessKeycloakUserRegisteredMessage;
 
 public sealed class ProcessKeycloakUserRegisteredMessageCommand : ICommand, IHasPreCommitEvent
 {

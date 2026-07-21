@@ -1,19 +1,19 @@
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
-using Platform.BuildingBlocks.DateTimes;
-using Platform.BuildingBlocks.Responses;
-using Platform.Contracts.Messages.Identity;
-using Platform.Messaging.Abstractions;
-using Platform.Messaging.Helpers;
-using Platform.Messaging.Hosting;
-using Platform.Messaging.Models;
-using Platform.Identity.API.Application.Features.Users.Commands.ProcessKeycloakUserRegisteredMessage;
-using Platform.Identity.API.Infrastructure.Configurations;
-using Platform.Identity.API.Infrastructure.Data;
-using Platform.Identity.API.Infrastructure.Persistence.Models;
+using BuildingBlocks.DateTimes;
+using BuildingBlocks.Responses;
+using Contracts.Messages.Identity;
+using Messaging.Abstractions;
+using Messaging.Helpers;
+using Messaging.Hosting;
+using Messaging.Models;
+using Identity.API.Application.Features.Users.Commands.ProcessKeycloakUserRegisteredMessage;
+using Identity.API.Infrastructure.Configurations;
+using Identity.API.Infrastructure.Data;
+using Identity.API.Infrastructure.Persistence.Models;
 
-namespace Platform.Identity.API.Consumers;
+namespace Identity.API.Consumers;
 
 public sealed class KeycloakUserRegisteredConsumerService
     : KafkaJsonConsumerWithPersistentRetryBase<IdentityUserRegistered, KeycloakUserRegisteredConsumerOptions>

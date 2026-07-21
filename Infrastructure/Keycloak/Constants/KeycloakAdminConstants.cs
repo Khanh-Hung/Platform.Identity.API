@@ -1,4 +1,4 @@
-namespace Platform.Identity.API.Infrastructure.Keycloak.Constants;
+namespace Identity.API.Infrastructure.Keycloak.Constants;
 
 public static class KeycloakAdminConstants
 {

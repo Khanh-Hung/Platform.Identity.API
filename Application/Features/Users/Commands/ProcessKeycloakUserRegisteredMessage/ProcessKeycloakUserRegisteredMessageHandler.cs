@@ -1,16 +1,16 @@
 using MediatR;
-using Platform.Application.Abstractions.Data;
-using Platform.Application.Messaging;
-using Platform.BuildingBlocks.Responses;
-using Platform.Contracts.Messages.Identity;
-using Platform.Identity.API.Application.Abstractions.Messaging;
-using Platform.Identity.API.Application.Features.Users.Mappers;
-using Platform.Identity.API.Application.Features.Users.Notifications;
-using Platform.Identity.API.Application.Features.UserProfiles.Mappers;
-using Platform.Identity.API.Domain;
-using Platform.Identity.API.Infrastructure.Persistence.Models;
+using Application.Abstractions.Data;
+using Application.Messaging;
+using BuildingBlocks.Responses;
+using Contracts.Messages.Identity;
+using Identity.API.Application.Abstractions.Messaging;
+using Identity.API.Application.Features.Users.Mappers;
+using Identity.API.Application.Features.Users.Notifications;
+using Identity.API.Application.Features.UserProfiles.Mappers;
+using Identity.API.Domain;
+using Identity.API.Infrastructure.Persistence.Models;
 
-namespace Platform.Identity.API.Application.Features.Users.Commands.ProcessKeycloakUserRegisteredMessage;
+namespace Identity.API.Application.Features.Users.Commands.ProcessKeycloakUserRegisteredMessage;
 
 public sealed class ProcessKeycloakUserRegisteredMessageHandler : ICommandHandler<ProcessKeycloakUserRegisteredMessageCommand>
 {

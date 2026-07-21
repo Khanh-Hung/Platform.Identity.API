@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
-using Platform.BuildingBlocks.Abstractions;
-using Platform.Identity.API.Infrastructure.Persistence.Models;
-using Platform.Infrastructure.Data;
+using BuildingBlocks.Abstractions;
+using Identity.API.Infrastructure.Persistence.Models;
+using Infrastructure.Data;
 
-namespace Platform.Identity.API.Infrastructure.Data
+namespace Identity.API.Infrastructure.Data
 {
     public class IdentityDbContext : BaseDbContext
     {

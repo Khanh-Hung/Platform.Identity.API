@@ -1,16 +1,16 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Platform.BuildingBlocks.Requests;
-using Platform.BuildingBlocks.Responses;
-using Platform.Identity.API.Application.Features.Users.Commands.AssignRealmRole;
-using Platform.Identity.API.Application.Features.Users.Commands.SyncUserSession;
-using Platform.Identity.API.Application.Features.Users.Queries.GetCurrentUser;
-using Platform.Identity.API.Application.Features.Users.Queries.GetUserById;
-using Platform.Identity.API.Application.Features.Users.Queries.GetAll;
-using Platform.Identity.API.Application.Features.Users.Queries.LookupUser;
+using BuildingBlocks.Requests;
+using BuildingBlocks.Responses;
+using Identity.API.Application.Features.Users.Commands.AssignRealmRole;
+using Identity.API.Application.Features.Users.Commands.SyncUserSession;
+using Identity.API.Application.Features.Users.Queries.GetCurrentUser;
+using Identity.API.Application.Features.Users.Queries.GetUserById;
+using Identity.API.Application.Features.Users.Queries.GetAll;
+using Identity.API.Application.Features.Users.Queries.LookupUser;
 
-namespace Platform.Identity.API.Presentation.Http;
+namespace Identity.API.Presentation.Http;
 
 [Authorize]
 [Route("api/users")]

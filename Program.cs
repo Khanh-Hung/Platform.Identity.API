@@ -1,8 +1,8 @@
-using Platform.Application.DependencyInjection;
-using Platform.Api.Extensions;
-using Platform.Identity.API.Infrastructure.Data;
-using Platform.Identity.API.Infrastructure.DependencyInjection;
-using Platform.Identity.API.Presentation.Grpc;
+using Application.DependencyInjection;
+using Api.Extensions;
+using Identity.API.Infrastructure.Data;
+using Identity.API.Infrastructure.DependencyInjection;
+using Identity.API.Presentation.Grpc;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,18 +10,18 @@ builder.Services.AddApplication(typeof(Program).Assembly);
 builder.Services.AddIdentityInfrastructure(builder.Configuration);
 builder.Services.AddControllers();
 builder.Services.AddGrpc();
-builder.Services.AddPlatformRuntime();
-builder.Services.AddPlatformAuthentication(builder.Configuration);
-builder.Services.AddPlatformSwaggerJwt("Platform Identity API");
+builder.Services.AddRuntime();
+builder.Services.AddAuthentication(builder.Configuration);
+builder.Services.AddSwaggerJwt("Identity API");
 
 var app = builder.Build();
 
 await app.ApplyMigrationsAsync<IdentityDbContext>();
 
-app.UsePlatformRuntime();
+app.UseRuntime();
 app.UseHttpsRedirection();
-app.UsePlatformSwagger();
-app.UsePlatformAuthentication();
+app.UseSwagger();
+app.UseAuthentication();
 
 app.MapControllers();
 app.MapGrpcService<IdentityIntegrationService>();

@@ -1,8 +1,8 @@
 using MediatR;
-using Platform.BuildingBlocks.DateTimes;
-using Platform.Contracts.Messages.Identity;
+using BuildingBlocks.DateTimes;
+using Contracts.Messages.Identity;
 
-namespace Platform.Identity.API.Application.Features.Users.Notifications;
+namespace Identity.API.Application.Features.Users.Notifications;
 
 public sealed class IdentityUserSyncedOutboxNotification : INotification
 {

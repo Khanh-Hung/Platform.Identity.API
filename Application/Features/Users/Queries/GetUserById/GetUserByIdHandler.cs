@@ -1,9 +1,9 @@
-using Platform.Identity.API.Application.Abstractions.Users;
-using Platform.Application.Messaging;
-using Platform.BuildingBlocks.Responses;
-using Platform.Identity.API.Application.Features.Users.Responses;
+using Identity.API.Application.Abstractions.Users;
+using Application.Messaging;
+using BuildingBlocks.Responses;
+using Identity.API.Application.Features.Users.Responses;
 
-namespace Platform.Identity.API.Application.Features.Users.Queries.GetUserById;
+namespace Identity.API.Application.Features.Users.Queries.GetUserById;
 
 public sealed class GetUserByIdHandler : IQueryHandler<GetUserByIdQuery, UserResponse>
 {

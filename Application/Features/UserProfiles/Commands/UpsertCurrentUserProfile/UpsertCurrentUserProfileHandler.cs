@@ -1,13 +1,13 @@
-using Platform.Application.Abstractions.Data;
-using Platform.Application.Messaging;
-using Platform.BuildingBlocks.Responses;
-using Platform.Identity.API.Application.Features.UserProfiles.Mappers;
-using Platform.Identity.API.Application.Features.UserProfiles.Responses;
-using Platform.Identity.API.Domain;
-using Platform.Identity.API.Infrastructure.Persistence.Models;
-using Platform.SystemContext.Abstractions;
+using Application.Abstractions.Data;
+using Application.Messaging;
+using BuildingBlocks.Responses;
+using Identity.API.Application.Features.UserProfiles.Mappers;
+using Identity.API.Application.Features.UserProfiles.Responses;
+using Identity.API.Domain;
+using Identity.API.Infrastructure.Persistence.Models;
+using SystemContext.Abstractions;
 
-namespace Platform.Identity.API.Application.Features.UserProfiles.Commands.UpsertCurrentUserProfile;
+namespace Identity.API.Application.Features.UserProfiles.Commands.UpsertCurrentUserProfile;
 
 public sealed class UpsertCurrentUserProfileHandler : ICommandHandler<UpsertCurrentUserProfileCommand, UserProfileResponse>
 {

@@ -1,7 +1,7 @@
 using FluentValidation;
-using Platform.Identity.API.Domain.Enums;
+using Identity.API.Domain.Enums;
 
-namespace Platform.Identity.API.Application.Features.UserMedias.Queries.GetUserImage;
+namespace Identity.API.Application.Features.UserMedias.Queries.GetUserImage;
 
 public sealed class GetUserImageValidator : AbstractValidator<GetUserImageQuery>
 {

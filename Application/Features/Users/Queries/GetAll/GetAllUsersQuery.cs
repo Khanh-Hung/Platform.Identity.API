@@ -1,9 +1,9 @@
-using Platform.Application.Messaging;
-using Platform.BuildingBlocks.Requests;
-using Platform.BuildingBlocks.Responses;
-using Platform.Identity.API.Application.Features.Users.Responses;
+using Application.Messaging;
+using BuildingBlocks.Requests;
+using BuildingBlocks.Responses;
+using Identity.API.Application.Features.Users.Responses;
 
-namespace Platform.Identity.API.Application.Features.Users.Queries.GetAll;
+namespace Identity.API.Application.Features.Users.Queries.GetAll;
 
 public sealed class GetAllUsersQuery : PagingRequest, IQuery<PagedResult<UserResponse>>
 {

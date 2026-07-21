@@ -1,4 +1,4 @@
-namespace Platform.Identity.API.Application.Features.UserProfiles.Commands.UpsertCurrentUserProfile;
+namespace Identity.API.Application.Features.UserProfiles.Commands.UpsertCurrentUserProfile;
 
 public sealed class UpsertCurrentUserProfileRequest
 {

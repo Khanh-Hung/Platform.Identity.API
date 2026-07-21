@@ -1,4 +1,4 @@
-namespace Platform.Identity.API.Application.Abstractions.Messaging;
+namespace Identity.API.Application.Abstractions.Messaging;
 
 public interface IInboxStore
 {

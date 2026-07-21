@@ -1,6 +1,6 @@
 using FluentValidation;
 
-namespace Platform.Identity.API.Application.Features.Users.Commands.ProcessKeycloakUserRegisteredMessage;
+namespace Identity.API.Application.Features.Users.Commands.ProcessKeycloakUserRegisteredMessage;
 
 public sealed class ProcessKeycloakUserRegisteredMessageValidator : AbstractValidator<ProcessKeycloakUserRegisteredMessageCommand>
 {

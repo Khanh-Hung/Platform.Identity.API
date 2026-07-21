@@ -1,9 +1,9 @@
-using Platform.Application.Abstractions.Data;
-using Platform.BuildingBlocks.DateTimes;
-using Platform.Identity.API.Application.Abstractions.Messaging;
-using Platform.Identity.API.Infrastructure.Persistence.Models;
+using Application.Abstractions.Data;
+using BuildingBlocks.DateTimes;
+using Identity.API.Application.Abstractions.Messaging;
+using Identity.API.Infrastructure.Persistence.Models;
 
-namespace Platform.Identity.API.Infrastructure.Persistence.Inbox;
+namespace Identity.API.Infrastructure.Persistence.Inbox;
 
 public sealed class InboxStore : IInboxStore
 {

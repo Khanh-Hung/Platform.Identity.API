@@ -1,6 +1,6 @@
-using Platform.Contracts.Messages.Identity;
+using Contracts.Messages.Identity;
 
-namespace Platform.Identity.API.Application.Abstractions.Messaging;
+namespace Identity.API.Application.Abstractions.Messaging;
 
 public interface IOutboxWriter
 {

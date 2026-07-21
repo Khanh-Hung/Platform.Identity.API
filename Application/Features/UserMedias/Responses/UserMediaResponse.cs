@@ -1,4 +1,4 @@
-namespace Platform.Identity.API.Application.Features.UserMedias.Responses;
+namespace Identity.API.Application.Features.UserMedias.Responses;
 
 public sealed class UserMediaResponse
 {

@@ -1,7 +1,7 @@
-using Platform.Identity.API.Domain;
-using Platform.Identity.API.Infrastructure.Persistence.Models;
+using Identity.API.Domain;
+using Identity.API.Infrastructure.Persistence.Models;
 
-namespace Platform.Identity.API.Application.Features.UserProfiles.Mappers;
+namespace Identity.API.Application.Features.UserProfiles.Mappers;
 
 public static class UserProfilePersistenceMapper
 {

@@ -1,12 +1,12 @@
 using Microsoft.AspNetCore.Http;
-using Platform.Application.Abstractions.Data;
-using Platform.Application.Messaging;
-using Platform.BuildingBlocks.Responses;
-using Platform.Identity.API.Application.Features.Users.Mappers;
-using Platform.Identity.API.Application.Features.Users.Responses;
-using Platform.Identity.API.Infrastructure.Persistence.Models;
+using Application.Abstractions.Data;
+using Application.Messaging;
+using BuildingBlocks.Responses;
+using Identity.API.Application.Features.Users.Mappers;
+using Identity.API.Application.Features.Users.Responses;
+using Identity.API.Infrastructure.Persistence.Models;
 
-namespace Platform.Identity.API.Application.Features.Users.Queries.LookupUser;
+namespace Identity.API.Application.Features.Users.Queries.LookupUser;
 
 public sealed class LookupUserHandler : IQueryHandler<LookupUserQuery, UserResponse>
 {

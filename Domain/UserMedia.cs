@@ -1,7 +1,7 @@
-using Platform.Identity.API.Domain.Enums;
-using Platform.Domain.Common;
+using Identity.API.Domain.Enums;
+using Domain.Common;
 
-namespace Platform.Identity.API.Domain
+namespace Identity.API.Domain
 {
     public sealed class UserMedia : Entity
     {

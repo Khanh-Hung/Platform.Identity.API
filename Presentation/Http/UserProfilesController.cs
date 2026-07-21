@@ -1,11 +1,11 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Platform.BuildingBlocks.Responses;
-using Platform.Identity.API.Application.Features.UserProfiles.Commands.UpsertCurrentUserProfile;
-using Platform.Identity.API.Application.Features.UserProfiles.Queries.GetCurrentUserProfile;
+using BuildingBlocks.Responses;
+using Identity.API.Application.Features.UserProfiles.Commands.UpsertCurrentUserProfile;
+using Identity.API.Application.Features.UserProfiles.Queries.GetCurrentUserProfile;
 
-namespace Platform.Identity.API.Presentation.Http;
+namespace Identity.API.Presentation.Http;
 
 [Authorize]
 [Route("api/users/me/profile")]

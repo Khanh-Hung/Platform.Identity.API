@@ -1,6 +1,6 @@
-using Platform.Identity.API.Application.Features.Users.Responses;
+using Identity.API.Application.Features.Users.Responses;
 
-namespace Platform.Identity.API.Application.Abstractions.Users;
+namespace Identity.API.Application.Abstractions.Users;
 
 public interface IUserReadService
 {

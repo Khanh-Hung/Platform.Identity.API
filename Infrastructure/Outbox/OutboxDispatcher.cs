@@ -1,17 +1,17 @@
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
-using Platform.BuildingBlocks.DateTimes;
-using Platform.Contracts.Messages.Identity;
-using Platform.Identity.API.Infrastructure.Configurations;
-using Platform.Identity.API.Infrastructure.Data;
-using Platform.Identity.API.Infrastructure.Messaging;
-using Platform.Identity.API.Infrastructure.Persistence.Models;
-using Platform.Messaging.Abstractions;
-using Platform.Messaging.Hosting;
-using Platform.Messaging.Helpers;
+using BuildingBlocks.DateTimes;
+using Contracts.Messages.Identity;
+using Identity.API.Infrastructure.Configurations;
+using Identity.API.Infrastructure.Data;
+using Identity.API.Infrastructure.Messaging;
+using Identity.API.Infrastructure.Persistence.Models;
+using Messaging.Abstractions;
+using Messaging.Hosting;
+using Messaging.Helpers;
 
-namespace Platform.Identity.API.Infrastructure.Outbox;
+namespace Identity.API.Infrastructure.Outbox;
 
 public sealed class OutboxDispatcher : KafkaOutboxDispatcherBase<ClaimedOutboxMessage>
 {

@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Platform.Identity.API.Infrastructure.Persistence.Models;
+using Identity.API.Infrastructure.Persistence.Models;
 
-namespace Platform.Identity.API.Infrastructure.Persistence.Configurations
+namespace Identity.API.Infrastructure.Persistence.Configurations
 {
     public sealed class UserMediaConfiguration : IEntityTypeConfiguration<UserMediaModel>
     {

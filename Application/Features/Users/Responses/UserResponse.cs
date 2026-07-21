@@ -1,4 +1,4 @@
-namespace Platform.Identity.API.Application.Features.Users.Responses;
+namespace Identity.API.Application.Features.Users.Responses;
 
 public sealed class UserResponse
 {

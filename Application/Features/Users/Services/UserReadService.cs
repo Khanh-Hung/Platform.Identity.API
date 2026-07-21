@@ -1,10 +1,10 @@
-using Platform.Application.Abstractions.Data;
-using Platform.Identity.API.Application.Abstractions.Users;
-using Platform.Identity.API.Application.Features.Users.Mappers;
-using Platform.Identity.API.Application.Features.Users.Responses;
-using Platform.Identity.API.Infrastructure.Persistence.Models;
+using Application.Abstractions.Data;
+using Identity.API.Application.Abstractions.Users;
+using Identity.API.Application.Features.Users.Mappers;
+using Identity.API.Application.Features.Users.Responses;
+using Identity.API.Infrastructure.Persistence.Models;
 
-namespace Platform.Identity.API.Application.Features.Users.Services;
+namespace Identity.API.Application.Features.Users.Services;
 
 public sealed class UserReadService : IUserReadService
 {
